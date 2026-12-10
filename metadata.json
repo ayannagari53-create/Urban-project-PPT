@@ -1,0 +1,8 @@
+{
+  "name": "Urban Greening Projects",
+  "description": "15-slide academic societal project presentation on Urban Greening Projects for the Department of Mechanical Engineering, Maharaja Institute of Technology Thandavapura, with 16:9 PDF export and Google Slides integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
