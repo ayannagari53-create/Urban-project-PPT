@@ -229,7 +229,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Introduction to Urban Greening"
               subtitle="Systematic integration of living vegetation into built-up environments to counter rapid urbanization."
             />
-            <div className="px-14 py-6 flex-1 grid grid-cols-12 gap-9 items-center">
+            <div className="px-14 py-6 flex-1 min-h-0 grid grid-cols-12 gap-9 items-center">
               <div className="col-span-5 flex flex-col justify-between h-full py-1">
                 <div className="bg-white border border-[#143627]/12 rounded-xl p-5">
                   <h3 className="font-display text-[15px] font-bold text-[#143627] mb-2">
@@ -272,8 +272,8 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 </div>
               </div>
 
-              <div className="col-span-7 h-full flex flex-col justify-center">
-                <div className="bg-white border border-[#143627]/12 rounded-xl p-4 h-[445px] flex flex-col">
+              <div className="col-span-7 h-full min-h-0 flex flex-col justify-center">
+                <div className="bg-white border border-[#143627]/12 rounded-xl p-4 h-full min-h-0 max-h-[455px] flex flex-col">
                   <div className="flex-1 min-h-0">
                     <BeforeAfterCityDiagram />
                   </div>
@@ -299,7 +299,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Need and Importance"
               subtitle="Six primary environmental and civic pressures driving the urgency for urban greening initiatives."
             />
-            <div className="px-14 py-7 flex-1 grid grid-cols-3 grid-rows-2 gap-6">
+            <div className="px-14 py-7 flex-1 min-h-0 grid grid-cols-3 grid-rows-2 gap-6">
               {NEED_IMPORTANCE_ITEMS.map((item, idx) => {
                 const Icon = icons[idx];
                 return (
@@ -346,7 +346,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Environmental Benefits"
               subtitle="How urban trees and vegetation actively restore atmospheric, thermal, soil, and hydrological health."
             />
-            <div className="px-14 py-5 flex-1 grid grid-cols-12 gap-6 items-center">
+            <div className="px-14 py-5 flex-1 min-h-0 grid grid-cols-12 gap-6 items-center">
               {/* Left 3 Benefits */}
               <div className="col-span-4 flex flex-col gap-5">
                 {leftBenefits.map((b) => (
@@ -369,7 +369,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               </div>
 
               {/* Center Visual Ecosystem Diagram */}
-              <div className="col-span-4 h-[475px] bg-white border border-[#143627]/12 rounded-xl p-3 flex items-center justify-center">
+              <div className="col-span-4 h-full min-h-0 max-h-[470px] bg-white border border-[#143627]/12 rounded-xl p-3 flex items-center justify-center">
                 <EnvironmentalBenefitsDiagram />
               </div>
 
@@ -409,9 +409,9 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Social and Health Benefits"
               subtitle="Accessible urban green spaces strengthen physical vitality, mental calm, and neighborhood cohesion."
             />
-            <div className="px-14 py-6 flex-1 grid grid-cols-12 gap-9 items-stretch">
-              <div className="col-span-6 flex flex-col">
-                <div className="flex-1 rounded-xl overflow-hidden border border-[#143627]/12 bg-white relative">
+            <div className="px-14 py-6 flex-1 min-h-0 grid grid-cols-12 gap-9 items-stretch">
+              <div className="col-span-6 flex flex-col min-h-0">
+                <div className="flex-1 min-h-0 rounded-xl overflow-hidden border border-[#143627]/12 bg-white relative">
                   <SlidePhoto
                     src={SLIDE_IMAGES.parkCommunity}
                     alt="Citizens walking, jogging, and relaxing in a shaded green urban park"
@@ -519,7 +519,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Literature Survey"
               subtitle="Synthesis of the five foundational research areas examined in the societal project report."
             />
-            <div className="px-14 py-6 flex-1 flex flex-col justify-between gap-5">
+            <div className="px-14 py-6 flex-1 min-h-0 flex flex-col justify-between gap-5">
               {/* Top Row: 3 Research Themes */}
               <div className="grid grid-cols-3 gap-6 flex-1">
                 {LITERATURE_SURVEY_AREAS.slice(0, 3).map((item, idx) => {
@@ -592,8 +592,8 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Problem Statement"
               subtitle="Critical environmental challenges observed across rapidly expanding concrete urban settlements."
             />
-            <div className="px-14 py-6 flex-1 grid grid-cols-12 gap-8 items-center">
-              <div className="col-span-6 h-[465px] bg-white border border-[#143627]/12 rounded-xl p-4 flex flex-col">
+            <div className="px-14 py-5 flex-1 min-h-0 grid grid-cols-12 gap-8 items-stretch">
+              <div className="col-span-6 h-full min-h-0 bg-white border border-[#143627]/12 rounded-xl p-4 flex flex-col">
                 <div className="flex-1 min-h-0">
                   <ProblemUrbanCrossSection />
                 </div>
@@ -636,7 +636,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Objectives of the Project"
               subtitle="Five core ecological and societal goals guiding the Urban Greening Projects study."
             />
-            <div className="px-14 py-8 flex-1 grid grid-cols-5 gap-5 items-stretch">
+            <div className="px-14 py-8 flex-1 min-h-0 grid grid-cols-5 gap-5 items-stretch">
               {PROJECT_OBJECTIVES.map((obj, idx) => (
                 <div
                   key={obj.num}
@@ -677,9 +677,9 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Urban Greening Methods"
               subtitle="Complementary vegetative techniques adaptable to roadsides, rooftops, walls, parks, and compact spaces."
             />
-            <div className="px-14 py-5 flex-1 grid grid-cols-12 gap-6 items-stretch">
+            <div className="px-14 py-5 flex-1 min-h-0 grid grid-cols-12 gap-6 items-stretch">
               {/* Left Column: Methods A, D, E with architectural vignettes */}
-              <div className="col-span-6 flex flex-col justify-between gap-4">
+              <div className="col-span-6 flex flex-col justify-between gap-4 min-h-0">
                 {[
                   {
                     code: 'A',
@@ -702,7 +702,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 ].map((method) => (
                   <div
                     key={method.code}
-                    className="bg-white border border-[#143627]/12 rounded-xl p-4 flex items-center gap-5 flex-1"
+                    className="bg-white border border-[#143627]/12 rounded-xl p-4 flex items-center gap-5 flex-1 min-h-0"
                   >
                     <div className="w-[165px] h-[102px] rounded-lg overflow-hidden border border-[#143627]/10 shrink-0">
                       <MethodIllustration type={method.type} />
@@ -721,9 +721,9 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               </div>
 
               {/* Right Column: High-res Photo Spotlights for B (Rooftop) and C (Vertical) */}
-              <div className="col-span-6 flex flex-col justify-between gap-4">
-                <div className="flex-1 bg-white border border-[#143627]/12 rounded-xl overflow-hidden grid grid-cols-12">
-                  <div className="col-span-7 relative h-full">
+              <div className="col-span-6 flex flex-col justify-between gap-4 min-h-0">
+                <div className="flex-1 min-h-0 bg-white border border-[#143627]/12 rounded-xl overflow-hidden grid grid-cols-12">
+                  <div className="col-span-7 relative h-full min-h-0">
                     <SlidePhoto
                       src={SLIDE_IMAGES.rooftopGarden}
                       alt="Rooftop garden with raised green beds atop an urban building"
@@ -745,8 +745,8 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                   </div>
                 </div>
 
-                <div className="flex-1 bg-white border border-[#143627]/12 rounded-xl overflow-hidden grid grid-cols-12">
-                  <div className="col-span-7 relative h-full">
+                <div className="flex-1 min-h-0 bg-white border border-[#143627]/12 rounded-xl overflow-hidden grid grid-cols-12">
+                  <div className="col-span-7 relative h-full min-h-0">
                     <SlidePhoto
                       src={SLIDE_IMAGES.verticalWall}
                       alt="Living vertical garden wall mounted on a modern building facade"
@@ -783,7 +783,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Sustainable Implementation Approach"
               subtitle="Proposed seven-stage operational framework for planning, establishing, and sustaining urban greenery."
             />
-            <div className="px-14 py-6 flex-1 flex flex-col justify-between gap-6">
+            <div className="px-14 py-4 flex-1 min-h-0 flex flex-col justify-between gap-4">
               {/* Explicit Proposal Banner */}
               <div className="bg-[#E8F3EC] border border-[#1B6B46]/25 rounded-lg px-5 py-2.5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
@@ -877,7 +877,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Possible Project Outcomes"
               subtitle="Projected qualitative environmental and societal improvements outlined in the project report."
             />
-            <div className="px-14 py-6 flex-1 grid grid-cols-12 gap-8 items-center">
+            <div className="px-14 py-6 flex-1 min-h-0 grid grid-cols-12 gap-8 items-center">
               <div className="col-span-6 h-full flex flex-col justify-between">
                 <div className="bg-[#143627] text-white rounded-lg px-4 py-2 flex items-center justify-between">
                   <span className="font-display text-[12.5px] font-bold tracking-[0.14em] uppercase">
@@ -905,7 +905,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 </div>
               </div>
 
-              <div className="col-span-6 h-[460px] bg-white border border-[#143627]/12 rounded-xl p-4 flex flex-col">
+              <div className="col-span-6 h-full min-h-0 bg-white border border-[#143627]/12 rounded-xl p-4 flex flex-col">
                 <div className="flex-1 min-h-0">
                   <OutcomeComparisonGraphic />
                 </div>
@@ -930,7 +930,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Limitations and Challenges"
               subtitle="Six practical constraints documented in the report that affect deployment and long-term survival."
             />
-            <div className="px-14 py-7 flex-1 grid grid-cols-3 grid-rows-2 gap-6">
+            <div className="px-14 py-7 flex-1 min-h-0 grid grid-cols-3 grid-rows-2 gap-6">
               {LIMITATIONS_ITEMS.map((item, idx) => {
                 const Icon = limitIcons[idx];
                 return (
@@ -974,8 +974,8 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Sustainability and Future Scope"
               subtitle="Potential pathways for scaling and maintaining urban greening systems over the long term."
             />
-            <div className="px-14 py-5 flex-1 grid grid-cols-12 gap-8 items-center">
-              <div className="col-span-6 h-[465px] bg-white border border-[#143627]/12 rounded-xl p-4 flex flex-col">
+            <div className="px-14 py-5 flex-1 min-h-0 grid grid-cols-12 gap-8 items-stretch">
+              <div className="col-span-6 h-full min-h-0 bg-white border border-[#143627]/12 rounded-xl p-4 flex flex-col">
                 <div className="flex-1 min-h-0">
                   <SmartGreenCityDiagram />
                 </div>
@@ -1018,8 +1018,8 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               title="Conclusion"
               subtitle="Urban greening provides an effective, practical pathway toward resilient and sustainable cities."
             />
-            <div className="px-14 py-6 flex-1 grid grid-cols-12 gap-8 items-stretch">
-              <div className="col-span-6 rounded-xl overflow-hidden border border-[#143627]/12 relative">
+            <div className="px-14 py-6 flex-1 min-h-0 grid grid-cols-12 gap-8 items-stretch">
+              <div className="col-span-6 min-h-0 rounded-xl overflow-hidden border border-[#143627]/12 relative">
                 <SlidePhoto
                   src={SLIDE_IMAGES.greenPanorama}
                   alt="Aerial view of a thriving green urban neighborhood with avenues and pocket parks"
@@ -1154,11 +1154,13 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
 interface ScaledSlideFrameProps {
   slideNumber: number;
   className?: string;
+  fitParent?: boolean;
 }
 
 export const ScaledSlideFrame: React.FC<ScaledSlideFrameProps> = ({
   slideNumber,
   className = '',
+  fitParent = false,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [scale, setScale] = useState(1);
@@ -1180,6 +1182,34 @@ export const ScaledSlideFrame: React.FC<ScaledSlideFrameProps> = ({
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  if (fitParent) {
+    return (
+      <div
+        ref={containerRef}
+        className={`relative w-full h-full flex items-center justify-center overflow-hidden ${className}`}
+      >
+        <div
+          className="relative rounded-lg overflow-hidden shadow-2xl shrink-0"
+          style={{
+            width: SLIDE_W * scale,
+            height: SLIDE_H * scale,
+          }}
+        >
+          <div
+            className="origin-top-left"
+            style={{
+              width: SLIDE_W,
+              height: SLIDE_H,
+              transform: `scale(${scale})`,
+            }}
+          >
+            <SlideCanvas slideNumber={slideNumber} />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

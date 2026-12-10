@@ -397,15 +397,13 @@ export default function App() {
       {isPresenting && (
         <div
           ref={presenterRef}
-          className="fixed inset-0 z-50 bg-[#0D1A14] flex flex-col items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#0D1A14] flex flex-col items-center justify-between p-3 sm:p-5 overflow-hidden"
         >
-          <div className="w-full max-w-[1440px] flex-1 flex items-center justify-center min-h-0">
-            <div className="w-full max-h-full aspect-video rounded-lg overflow-hidden shadow-2xl">
-              <ScaledSlideFrame slideNumber={currentSlide} />
-            </div>
+          <div className="w-full max-w-[1440px] flex-1 min-h-0 flex items-center justify-center">
+            <ScaledSlideFrame slideNumber={currentSlide} fitParent />
           </div>
 
-          <div className="mt-4 flex items-center gap-3 bg-[#143627]/90 border border-white/15 rounded-xl px-4 py-2 text-white">
+          <div className="mt-3 shrink-0 flex items-center gap-3 bg-[#143627]/90 border border-white/15 rounded-xl px-4 py-2 text-white">
             <button
               type="button"
               onClick={prevSlide}
