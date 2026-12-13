@@ -2,27 +2,22 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Building2,
-  CloudRain,
-  Compass,
-  Droplets,
   Factory,
   Flower2,
   HeartPulse,
   Leaf,
   MapPin,
-  ShieldAlert,
-  Sprout,
   Sun,
   Trees,
   Users,
-  Wallet,
-  Wrench,
 } from 'lucide-react';
 import {
   ENVIRONMENTAL_BENEFITS,
   EXPECTED_OUTCOMES,
   FUTURE_SCOPE_ITEMS,
+  IMPLEMENTATION_PRACTICES,
   IMPLEMENTATION_STEPS,
+  INTRO_ELEMENTS,
   LIMITATIONS_ITEMS,
   LITERATURE_SURVEY_AREAS,
   NEED_IMPORTANCE_ITEMS,
@@ -230,40 +225,32 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               subtitle="Systematic integration of living vegetation into built-up environments to counter rapid urbanization."
             />
             <div className="px-14 py-6 flex-1 min-h-0 grid grid-cols-12 gap-9 items-center">
-              <div className="col-span-5 flex flex-col justify-between h-full py-1">
-                <div className="bg-white border border-[#143627]/12 rounded-xl p-5">
-                  <h3 className="font-display text-[15px] font-bold text-[#143627] mb-2">
-                    Why Urban Greening Matters Today
+              <div className="col-span-5 flex flex-col justify-between h-full py-2">
+                <div className="bg-white border border-[#143627]/12 rounded-xl p-6">
+                  <h3 className="font-display text-[17px] font-bold text-[#143627] mb-2.5">
+                    What Are Urban Greening Projects?
                   </h3>
-                  <p className="text-[13.5px] text-[#35403B] leading-relaxed">
-                    As rapid urbanization replaces natural soil and tree cover with concrete and
-                    asphalt, cities face rising temperatures, air pollution, and ecological loss.
-                    Urban greening restores balance by embedding vegetation across every available
-                    urban surface.
+                  <p className="text-[14.5px] text-[#35403B] leading-relaxed">
+                    Urban greening projects add plants, trees, and gardens to city spaces like
+                    roads, rooftops, and walls. They make cities cooler, cleaner, and healthier to
+                    live in.
                   </p>
                 </div>
 
-                <div className="mt-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1B6B46] mb-2.5">
+                <div className="mt-5 flex-1 flex flex-col justify-center">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1B6B46] mb-3">
                     Core Elements of Urban Greening
                   </p>
-                  <div className="grid grid-cols-1 gap-2">
-                    {[
-                      'Increasing greenery across built urban environments',
-                      'Establishing tree plantations and urban public parks',
-                      'Developing rooftop gardens on building terraces',
-                      'Installing vertical gardens on exterior walls and facades',
-                      'Planting suitable shade trees along urban roadsides',
-                      'Sustainable utilization of unused and barren urban spaces',
-                    ].map((point, idx) => (
+                  <div className="grid grid-cols-1 gap-3">
+                    {INTRO_ELEMENTS.map((point, idx) => (
                       <div
                         key={point}
-                        className="flex items-start gap-3 py-1.5 border-b border-[#143627]/8 last:border-none"
+                        className="flex items-start gap-3.5 py-2 border-b border-[#143627]/8 last:border-none"
                       >
-                        <span className="font-mono tabular-nums text-[12px] font-semibold text-[#1B6B46] mt-0.5">
+                        <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#1B6B46] mt-0.5">
                           0{idx + 1}
                         </span>
-                        <span className="text-[13px] text-[#1E2623] font-medium leading-snug">
+                        <span className="text-[14px] text-[#1E2623] font-medium leading-snug">
                           {point}
                         </span>
                       </div>
@@ -290,44 +277,77 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
 
       /* SLIDE 3: NEED AND IMPORTANCE */
       case 3: {
-        const icons = [Trees, Factory, Sun, Flower2, MapPin, ShieldAlert];
+        const icons = [Trees, Factory, Sun, Flower2, MapPin];
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
               slideNum={3}
               kicker="02 · Rationale"
               title="Need and Importance"
-              subtitle="Six primary environmental and civic pressures driving the urgency for urban greening initiatives."
+              subtitle="Five primary environmental and civic pressures driving the urgency for urban greening initiatives."
             />
-            <div className="px-14 py-7 flex-1 min-h-0 grid grid-cols-3 grid-rows-2 gap-6">
-              {NEED_IMPORTANCE_ITEMS.map((item, idx) => {
-                const Icon = icons[idx];
-                return (
-                  <div
-                    key={item.num}
-                    className="bg-white border border-[#143627]/12 rounded-xl p-6 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="w-11 h-11 rounded-lg bg-[#E9F4ED] flex items-center justify-center text-[#143627]">
-                          <Icon className="w-5 h-5" />
+            <div className="px-14 py-7 flex-1 min-h-0 flex flex-col justify-between gap-6">
+              <div className="grid grid-cols-3 gap-6 flex-1 min-h-0">
+                {NEED_IMPORTANCE_ITEMS.slice(0, 3).map((item, idx) => {
+                  const Icon = icons[idx];
+                  return (
+                    <div
+                      key={item.num}
+                      className="bg-white border border-[#143627]/12 rounded-xl p-6 flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="w-11 h-11 rounded-lg bg-[#E9F4ED] flex items-center justify-center text-[#143627]">
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <span className="font-mono tabular-nums text-[22px] font-bold text-[#143627]/20">
+                            {item.num}
+                          </span>
                         </div>
-                        <span className="font-mono tabular-nums text-[22px] font-bold text-[#143627]/20">
-                          {item.num}
-                        </span>
+                        <h3 className="font-display text-[17.5px] font-bold text-[#143627] leading-snug mb-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-[14px] text-[#45514C] leading-relaxed">{item.desc}</p>
                       </div>
-                      <h3 className="font-display text-[17px] font-bold text-[#143627] leading-snug mb-2">
-                        {item.title}
-                      </h3>
-                      <p className="text-[13.5px] text-[#45514C] leading-relaxed">{item.desc}</p>
+                      <div className="pt-3 mt-3 border-t border-[#143627]/8 flex items-center justify-between text-[11px] font-medium text-[#1B6B46]">
+                        <span>Urban Pressure Indicator</span>
+                        <span className="font-mono tabular-nums">Priority {item.num}</span>
+                      </div>
                     </div>
-                    <div className="pt-3 mt-3 border-t border-[#143627]/8 flex items-center justify-between text-[11px] font-medium text-[#1B6B46]">
-                      <span>Urban Pressure Indicator</span>
-                      <span className="font-mono tabular-nums">Priority {item.num}</span>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 flex-1 min-h-0">
+                {NEED_IMPORTANCE_ITEMS.slice(3, 5).map((item, idx) => {
+                  const Icon = icons[idx + 3];
+                  return (
+                    <div
+                      key={item.num}
+                      className="bg-white border border-[#143627]/12 rounded-xl p-6 flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="w-11 h-11 rounded-lg bg-[#E9F4ED] flex items-center justify-center text-[#143627]">
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <span className="font-mono tabular-nums text-[22px] font-bold text-[#143627]/20">
+                            {item.num}
+                          </span>
+                        </div>
+                        <h3 className="font-display text-[17.5px] font-bold text-[#143627] leading-snug mb-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-[14px] text-[#45514C] leading-relaxed">{item.desc}</p>
+                      </div>
+                      <div className="pt-3 mt-3 border-t border-[#143627]/8 flex items-center justify-between text-[11px] font-medium text-[#1B6B46]">
+                        <span>Urban Pressure Indicator</span>
+                        <span className="font-mono tabular-nums">Priority {item.num}</span>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
             <SlideFooter slideNum={3} />
           </div>
@@ -344,26 +364,26 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               slideNum={4}
               kicker="03 · Ecology"
               title="Environmental Benefits"
-              subtitle="How urban trees and vegetation actively restore atmospheric, thermal, soil, and hydrological health."
+              subtitle="How urban trees and vegetation actively restore atmospheric, thermal, and ecological health."
             />
-            <div className="px-14 py-5 flex-1 min-h-0 grid grid-cols-12 gap-6 items-center">
-              {/* Left 3 Benefits */}
-              <div className="col-span-4 flex flex-col gap-5">
+            <div className="px-14 py-6 flex-1 min-h-0 grid grid-cols-12 gap-7 items-center">
+              {/* Left 2 Benefits */}
+              <div className="col-span-4 flex flex-col gap-6">
                 {leftBenefits.map((b) => (
                   <div
                     key={b.num}
-                    className="bg-white border border-[#143627]/12 rounded-xl p-4.5 relative"
+                    className="bg-white border border-[#143627]/12 rounded-xl p-6 relative"
                   >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-mono tabular-nums text-[12px] font-bold text-[#1B6B46]">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="font-mono tabular-nums text-[12.5px] font-bold text-[#1B6B46]">
                         {b.num}
                       </span>
                       <ArrowRight className="w-4 h-4 text-[#4D9E5B]" />
                     </div>
-                    <h3 className="font-display text-[15.5px] font-bold text-[#143627] mb-1">
+                    <h3 className="font-display text-[18px] font-bold text-[#143627] mb-2">
                       {b.title}
                     </h3>
-                    <p className="text-[12.5px] text-[#45514C] leading-relaxed">{b.desc}</p>
+                    <p className="text-[13.5px] text-[#45514C] leading-relaxed">{b.desc}</p>
                   </div>
                 ))}
               </div>
@@ -373,23 +393,23 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 <EnvironmentalBenefitsDiagram />
               </div>
 
-              {/* Right 3 Benefits */}
-              <div className="col-span-4 flex flex-col gap-5">
+              {/* Right 2 Benefits */}
+              <div className="col-span-4 flex flex-col gap-6">
                 {rightBenefits.map((b) => (
                   <div
                     key={b.num}
-                    className="bg-white border border-[#143627]/12 rounded-xl p-4.5 relative"
+                    className="bg-white border border-[#143627]/12 rounded-xl p-6 relative"
                   >
-                    <div className="flex items-center justify-between mb-1.5">
+                    <div className="flex items-center justify-between mb-3">
                       <ArrowRight className="w-4 h-4 text-[#4D9E5B] rotate-180" />
-                      <span className="font-mono tabular-nums text-[12px] font-bold text-[#1B6B46]">
+                      <span className="font-mono tabular-nums text-[12.5px] font-bold text-[#1B6B46]">
                         {b.num}
                       </span>
                     </div>
-                    <h3 className="font-display text-[15.5px] font-bold text-[#143627] mb-1">
+                    <h3 className="font-display text-[18px] font-bold text-[#143627] mb-2">
                       {b.title}
                     </h3>
-                    <p className="text-[12.5px] text-[#45514C] leading-relaxed">{b.desc}</p>
+                    <p className="text-[13.5px] text-[#45514C] leading-relaxed">{b.desc}</p>
                   </div>
                 ))}
               </div>
@@ -781,86 +801,49 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               slideNum={10}
               kicker="09 · Proposed Methodology"
               title="Sustainable Implementation Approach"
-              subtitle="Proposed seven-stage operational framework for planning, establishing, and sustaining urban greenery."
+              subtitle="A practical framework for planning, establishing, and sustaining urban greenery."
             />
-            <div className="px-14 py-4 flex-1 min-h-0 flex flex-col justify-between gap-4">
+            <div className="px-14 py-6 flex-1 min-h-0 flex flex-col justify-between gap-5">
               {/* Explicit Proposal Banner */}
-              <div className="bg-[#E8F3EC] border border-[#1B6B46]/25 rounded-lg px-5 py-2.5 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <Compass className="w-4 h-4 text-[#143627]" />
-                  <span className="text-[13px] font-semibold text-[#143627]">
-                    Proposed Implementation Framework
-                  </span>
-                </div>
-                <span className="text-[12px] text-[#2F5241]">
-                  Structured planning model for societal deployment — not a completed field trial
+              <div className="bg-[#E8F3EC] border border-[#1B6B46]/25 rounded-xl px-6 py-3.5 flex items-center">
+                <span className="font-display text-[14px] font-bold uppercase tracking-[0.04em] text-[#143627]">
+                  Proposed Implementation Framework
                 </span>
               </div>
 
-              {/* 7-Stage Workflow Timeline */}
-              <div className="grid grid-cols-7 gap-3 items-stretch">
-                {IMPLEMENTATION_STEPS.map((st, idx) => (
-                  <div key={st.step} className="relative flex flex-col">
-                    <div className="flex-1 bg-white border border-[#143627]/15 rounded-xl p-4 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-2.5">
-                          <span className="font-mono tabular-nums text-[12px] font-bold px-2 py-0.5 rounded bg-[#143627] text-white">
-                            {st.step}
-                          </span>
-                          {idx < IMPLEMENTATION_STEPS.length - 1 && (
-                            <ArrowRight className="w-4 h-4 text-[#4D9E5B]" />
-                          )}
-                        </div>
-                        <h3 className="font-display text-[14.5px] font-bold text-[#143627] leading-snug mb-1.5">
-                          {st.title}
-                        </h3>
-                        <p className="text-[12px] text-[#45514C] leading-snug">{st.detail}</p>
-                      </div>
-                    </div>
+              {/* 5-Stage Workflow Timeline */}
+              <div className="grid grid-cols-5 gap-4 flex-1 min-h-0 items-stretch">
+                {IMPLEMENTATION_STEPS.map((st) => (
+                  <div
+                    key={st.step}
+                    className="bg-white border border-[#143627]/15 rounded-xl p-5 flex flex-col justify-start"
+                  >
+                    <span className="inline-flex w-9 h-9 items-center justify-center font-mono tabular-nums text-[13px] font-bold rounded-lg bg-[#143627] text-white mb-4">
+                      {st.step}
+                    </span>
+                    <h3 className="font-display text-[16.5px] font-bold text-[#143627] leading-snug mb-2">
+                      {st.title}
+                    </h3>
+                    <p className="text-[13px] text-[#45514C] leading-relaxed">{st.detail}</p>
                   </div>
                 ))}
               </div>
 
-              {/* 4 Practical Engineering Considerations */}
-              <div className="grid grid-cols-4 gap-5">
-                {[
-                  {
-                    icon: MapPin,
-                    title: 'Space & Soil Assessment',
-                    body: 'Identify suitable available sites and evaluate local soil quality and climatic exposure prior to planting.',
-                  },
-                  {
-                    icon: Sprout,
-                    title: 'Native Species Selection',
-                    body: 'Choose hardy regional flora naturally adapted to local temperatures, pests, and rainfall patterns.',
-                  },
-                  {
-                    icon: CloudRain,
-                    title: 'Rainwater & Drip Irrigation',
-                    body: 'Combine rainwater harvesting with precision drip irrigation to conserve water during dry seasons.',
-                  },
-                  {
-                    icon: Users,
-                    title: 'Care, Pruning & Community',
-                    body: 'Pair regular watering, pruning, and growth monitoring with active community participation.',
-                  },
-                ].map((c) => {
-                  const Icon = c.icon;
-                  return (
-                    <div
-                      key={c.title}
-                      className="bg-[#143627] text-white rounded-xl p-4.5 flex flex-col justify-between"
-                    >
-                      <div className="flex items-center gap-2.5 mb-2">
-                        <Icon className="w-4 h-4 text-[#8AD3A2] shrink-0" />
-                        <h4 className="font-display text-[14px] font-bold text-white leading-tight">
-                          {c.title}
-                        </h4>
-                      </div>
-                      <p className="text-[12px] text-[#DCECE2] leading-relaxed">{c.body}</p>
+              {/* Key Implementation Practices */}
+              <div className="bg-[#143627] text-white rounded-xl px-7 py-6">
+                <p className="font-display text-[13.5px] font-bold uppercase tracking-[0.06em] text-white mb-4">
+                  Key Implementation Practices
+                </p>
+                <div className="grid grid-cols-4 gap-6">
+                  {IMPLEMENTATION_PRACTICES.map((practice) => (
+                    <div key={practice} className="flex items-start gap-2.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#8AD3A2] mt-1.5 shrink-0" />
+                      <span className="text-[13px] font-medium text-[#EDF5F0] leading-snug">
+                        {practice}
+                      </span>
                     </div>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
             </div>
             <SlideFooter slideNum={10} />
@@ -875,44 +858,40 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               slideNum={11}
               kicker="10 · Expected Outcomes"
               title="Possible Project Outcomes"
-              subtitle="Projected qualitative environmental and societal improvements outlined in the project report."
+              subtitle="Projected environmental and community improvements from urban greening."
             />
-            <div className="px-14 py-6 flex-1 min-h-0 grid grid-cols-12 gap-8 items-center">
-              <div className="col-span-6 h-full flex flex-col justify-between">
-                <div className="bg-[#143627] text-white rounded-lg px-4 py-2 flex items-center justify-between">
-                  <span className="font-display text-[12.5px] font-bold tracking-[0.14em] uppercase">
-                    Expected Outcomes
-                  </span>
-                  <span className="text-[11.5px] text-[#A8DFBA]">
-                    Qualitative projections (no fabricated metrics)
-                  </span>
-                </div>
+            <div className="px-14 py-6 flex-1 min-h-0 flex flex-col justify-between gap-5">
+              <div className="bg-[#E8F3EC] border border-[#1B6B46]/25 rounded-xl px-6 py-3.5 flex items-center">
+                <span className="font-display text-[14px] font-bold uppercase tracking-[0.04em] text-[#143627]">
+                  Expected Outcomes
+                </span>
+              </div>
 
-                <div className="flex-1 flex flex-col justify-center gap-2.5 mt-3">
-                  {EXPECTED_OUTCOMES.map((outcome, idx) => (
+              <div className="flex-1 min-h-0 grid grid-cols-12 gap-7 items-stretch">
+                <div className="col-span-7 flex flex-col justify-between gap-3.5">
+                  {EXPECTED_OUTCOMES.map((outcome) => (
                     <div
-                      key={outcome}
-                      className="bg-white border border-[#143627]/12 rounded-lg px-4 py-2.5 flex items-center gap-3.5"
+                      key={outcome.num}
+                      className="flex-1 bg-white border border-[#143627]/12 rounded-xl px-5 py-3.5 flex items-center gap-4"
                     >
-                      <span className="font-mono tabular-nums text-[12px] font-bold text-[#1B6B46] shrink-0">
-                        0{idx + 1}
+                      <span className="font-mono tabular-nums text-[13px] font-bold text-[#1B6B46] shrink-0">
+                        {outcome.num}
                       </span>
-                      <p className="text-[13px] font-medium text-[#1E2623] leading-snug">
-                        {outcome}
-                      </p>
+                      <div>
+                        <h3 className="font-display text-[15.5px] font-bold text-[#143627]">
+                          {outcome.title}
+                        </h3>
+                        <p className="text-[12.5px] text-[#45514C] mt-0.5 leading-snug">
+                          {outcome.desc}
+                        </p>
+                      </div>
                     </div>
                   ))}
                 </div>
-              </div>
 
-              <div className="col-span-6 h-full min-h-0 bg-white border border-[#143627]/12 rounded-xl p-4 flex flex-col">
-                <div className="flex-1 min-h-0">
+                <div className="col-span-5 h-full min-h-0 bg-white border border-[#143627]/12 rounded-xl p-5 flex items-center justify-center">
                   <OutcomeComparisonGraphic />
                 </div>
-                <p className="text-[11.5px] text-[#5C6862] text-center mt-2">
-                  Expected Outcomes: visual contrast between ungreened urban surfaces and shaded,
-                  biodiverse green corridors.
-                </p>
               </div>
             </div>
             <SlideFooter slideNum={11} />
@@ -920,49 +899,39 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
         );
 
       /* SLIDE 12: LIMITATIONS AND CHALLENGES */
-      case 12: {
-        const limitIcons = [MapPin, Wallet, Wrench, Droplets, Sun, Users];
+      case 12:
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
               slideNum={12}
               kicker="11 · Constraints Analysis"
               title="Limitations and Challenges"
-              subtitle="Six practical constraints documented in the report that affect deployment and long-term survival."
+              subtitle="Four practical constraints to consider during implementation."
             />
-            <div className="px-14 py-7 flex-1 min-h-0 grid grid-cols-3 grid-rows-2 gap-6">
-              {LIMITATIONS_ITEMS.map((item, idx) => {
-                const Icon = limitIcons[idx];
-                return (
-                  <div
-                    key={item.num}
-                    className="bg-white border border-[#143627]/12 rounded-xl p-6 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="w-11 h-11 rounded-lg bg-[#F2ECE4] text-[#8E4B2F] flex items-center justify-center">
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <span className="font-mono tabular-nums text-[13px] font-bold text-[#5C6862]">
-                          Challenge {item.num}
-                        </span>
-                      </div>
-                      <h3 className="font-display text-[17px] font-bold text-[#143627] mb-2 leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-[13.5px] text-[#45514C] leading-relaxed">{item.desc}</p>
+            <div className="px-14 py-7 flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-6">
+              {LIMITATIONS_ITEMS.map((item) => (
+                <div
+                  key={item.num}
+                  className="bg-white border border-[#143627]/12 rounded-xl p-7 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-[#E9F4ED] font-mono tabular-nums text-[14px] font-bold text-[#143627] mb-5">
+                      {item.num}
                     </div>
-                    <div className="pt-3 mt-3 border-t border-[#143627]/8 text-[11px] font-medium text-[#7A5440]">
-                      Requires engineered mitigation &amp; planning
-                    </div>
+                    <h3 className="font-display text-[19px] font-bold text-[#143627] mb-2 leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-[14px] text-[#45514C] leading-relaxed">{item.desc}</p>
                   </div>
-                );
-              })}
+                  <div className="pt-3 mt-4 border-t border-[#143627]/10 text-[12px] font-medium text-[#7A5440]">
+                    Needs careful planning
+                  </div>
+                </div>
+              ))}
             </div>
             <SlideFooter slideNum={12} />
           </div>
         );
-      }
 
       /* SLIDE 13: SUSTAINABILITY AND FUTURE SCOPE */
       case 13:
@@ -972,33 +941,27 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               slideNum={13}
               kicker="12 · Future Directions"
               title="Sustainability and Future Scope"
-              subtitle="Potential pathways for scaling and maintaining urban greening systems over the long term."
+              subtitle="Priority actions for expanding and maintaining urban green spaces."
             />
-            <div className="px-14 py-5 flex-1 min-h-0 grid grid-cols-12 gap-8 items-stretch">
-              <div className="col-span-6 h-full min-h-0 bg-white border border-[#143627]/12 rounded-xl p-4 flex flex-col">
-                <div className="flex-1 min-h-0">
-                  <SmartGreenCityDiagram />
-                </div>
-                <p className="text-[11.5px] text-[#5C6862] text-center mt-2">
-                  Conceptual future green infrastructure integrating campuses, rooftop terraces,
-                  rainwater storage, and drip irrigation.
-                </p>
+            <div className="px-14 py-6 flex-1 min-h-0 grid grid-cols-12 gap-8 items-stretch">
+              <div className="col-span-5 h-full min-h-0 bg-white border border-[#143627]/12 rounded-xl p-5 flex items-center justify-center">
+                <SmartGreenCityDiagram />
               </div>
 
-              <div className="col-span-6 flex flex-col gap-2.5">
-                {FUTURE_SCOPE_ITEMS.map((item, idx) => (
+              <div className="col-span-7 flex flex-col justify-between gap-4">
+                {FUTURE_SCOPE_ITEMS.map((item) => (
                   <div
-                    key={item.title}
-                    className="bg-white border border-[#143627]/12 rounded-lg px-4.5 py-2.5 flex items-start gap-3.5"
+                    key={item.num}
+                    className="flex-1 bg-white border border-[#143627]/12 rounded-xl px-6 py-4 flex items-center gap-4"
                   >
-                    <span className="font-mono tabular-nums text-[12px] font-bold text-[#1B6B46] mt-0.5 shrink-0">
-                      0{idx + 1}
+                    <span className="font-mono tabular-nums text-[13.5px] font-bold text-[#1B6B46] shrink-0">
+                      {item.num}
                     </span>
                     <div>
-                      <h3 className="font-display text-[14.5px] font-bold text-[#143627]">
+                      <h3 className="font-display text-[16.5px] font-bold text-[#143627]">
                         {item.title}
                       </h3>
-                      <p className="text-[12px] text-[#45514C] leading-snug">{item.desc}</p>
+                      <p className="text-[13px] text-[#45514C] mt-0.5 leading-snug">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -1039,24 +1002,12 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 </div>
               </div>
 
-              <div className="col-span-6 flex flex-col justify-between">
-                <div className="bg-white border border-[#143627]/12 rounded-xl p-6">
-                  <h3 className="font-display text-[17px] font-bold text-[#143627] mb-2">
-                    Summary of Findings
-                  </h3>
-                  <p className="text-[13.5px] text-[#3E4A44] leading-relaxed">
-                    Urban greening directly addresses the environmental pressures of rapid urban
-                    growth by transforming roadsides, rooftops, walls, and neglected spaces into
-                    productive living ecosystems that improve environmental quality and daily civic
-                    well-being.
-                  </p>
-                </div>
-
-                <div className="bg-[#143627] text-white rounded-xl p-6 mt-4 flex-1 flex flex-col justify-center">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8AD3A2] mb-3">
+              <div className="col-span-6 flex flex-col justify-center">
+                <div className="bg-[#143627] text-white rounded-xl p-8 h-full flex flex-col justify-center">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#8AD3A2] mb-6">
                     Key Pillars Highlighted
                   </p>
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+                  <div className="grid grid-cols-2 gap-x-7 gap-y-6">
                     {[
                       'Increased urban vegetation cover',
                       'Cleaner, fresher urban surroundings',
@@ -1066,9 +1017,9 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                       'Sustainable water & resource management',
                       'Active public & community participation',
                     ].map((point) => (
-                      <div key={point} className="flex items-start gap-2.5">
-                        <Leaf className="w-4 h-4 text-[#8AD3A2] shrink-0 mt-0.5" />
-                        <span className="text-[13px] text-[#EDF5F0] leading-snug">{point}</span>
+                      <div key={point} className="flex items-start gap-3">
+                        <Leaf className="w-4 h-4 text-[#8AD3A2] shrink-0 mt-1" />
+                        <span className="text-[14.5px] text-[#EDF5F0] leading-snug">{point}</span>
                       </div>
                     ))}
                   </div>

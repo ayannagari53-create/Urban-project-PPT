@@ -2,7 +2,9 @@ import {
   ENVIRONMENTAL_BENEFITS,
   EXPECTED_OUTCOMES,
   FUTURE_SCOPE_ITEMS,
+  IMPLEMENTATION_PRACTICES,
   IMPLEMENTATION_STEPS,
+  INTRO_ELEMENTS,
   LIMITATIONS_ITEMS,
   LITERATURE_SURVEY_AREAS,
   NEED_IMPORTANCE_ITEMS,
@@ -368,11 +370,11 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
       const items: SlideTextItem[] = [
         {
           idSuffix: 'why',
-          text: 'Why Urban Greening Matters\nRapid urbanization replaces permeable soil and native trees with concrete and asphalt, elevating city heat and air pollution. Urban greening restores ecological balance across built surfaces.',
+          text: 'What Are Urban Greening Projects?\nUrban greening projects add plants, trees, and gardens to city spaces like roads, rooftops, and walls. They make cities cooler, cleaner, and healthier to live in.',
           x: 36,
           y: 98,
           w: 310,
-          h: 95,
+          h: 105,
           fontSize: 10,
           color: COLORS.charcoal,
           bgColor: COLORS.white,
@@ -382,19 +384,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         {
           idSuffix: 'pillars',
           text:
-            'Core Urban Greening Elements\n' +
-            [
-              '• Increasing greenery in urban environments',
-              '• Tree plantations and urban public parks',
-              '• Rooftop gardens on terraces',
-              '• Vertical gardens on building facades',
-              '• Roadside plantations along corridors',
-              '• Sustainable use of unused urban spaces',
-            ].join('\n'),
+            'Core Elements of Urban Greening\n\n' +
+            INTRO_ELEMENTS.map((el, i) => `0${i + 1}. ${el}`).join('\n'),
           x: 36,
-          y: 204,
+          y: 214,
           w: 310,
-          h: 162,
+          h: 152,
           fontSize: 10,
           color: COLORS.charcoal,
           bgColor: COLORS.white,
@@ -403,7 +398,7 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         },
         {
           idSuffix: 'before',
-          text: 'BEFORE: CONCRETE ENVIRONMENT\n\n• Heat-retaining concrete & asphalt\n• Minimal shade or tree canopy\n• Higher particulate & exhaust exposure\n• Underutilized barren rooftops',
+          text: 'BEFORE: CONCRETE\n\n• Heat-retaining concrete & asphalt\n• Minimal shade or tree canopy\n• Higher particulate & exhaust exposure\n• Underutilized barren rooftops',
           x: 362,
           y: 98,
           w: 155,
@@ -435,18 +430,32 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
           3,
           '02 · Rationale',
           'Need and Importance',
-          'Six primary environmental and civic pressures driving urban greening initiatives.'
+          'Five primary environmental and civic pressures driving the urgency for urban greening initiatives.'
         )
       );
       const cards: SlideTextItem[] = NEED_IMPORTANCE_ITEMS.map((item, i) => {
-        const col = i % 3;
-        const row = Math.floor(i / 3);
+        if (i < 3) {
+          return {
+            idSuffix: `need_${i}`,
+            text: `${item.num}  ${item.title}\n\n${item.desc}`,
+            x: 36 + i * 220,
+            y: 100,
+            w: 208,
+            h: 124,
+            fontSize: 10,
+            bold: false,
+            color: COLORS.charcoal,
+            bgColor: COLORS.white,
+            borderColor: COLORS.cardBorder,
+            shapeType: 'ROUND_RECTANGLE',
+          };
+        }
         return {
           idSuffix: `need_${i}`,
           text: `${item.num}  ${item.title}\n\n${item.desc}`,
-          x: 36 + col * 220,
-          y: 100 + row * 136,
-          w: 208,
+          x: 36 + (i - 3) * 330,
+          y: 236,
+          w: 318,
           h: 124,
           fontSize: 10,
           bold: false,
@@ -464,20 +473,20 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
           4,
           '03 · Ecology',
           'Environmental Benefits',
-          'How urban trees and vegetation actively restore atmospheric, thermal, soil, and water health.'
+          'How urban trees and vegetation actively restore atmospheric, thermal, and ecological health.'
         )
       );
       const items: SlideTextItem[] = ENVIRONMENTAL_BENEFITS.map((b, i) => {
-        const col = i < 3 ? 0 : 1;
-        const row = i % 3;
+        const col = i < 2 ? 0 : 1;
+        const row = i % 2;
         return {
           idSuffix: `ben_${i}`,
-          text: `${b.num} · ${b.title}\n${b.desc}`,
+          text: `${b.num} · ${b.title}\n\n${b.desc}`,
           x: col === 0 ? 36 : 458,
-          y: 100 + row * 90,
+          y: 108 + row * 128,
           w: 226,
-          h: 80,
-          fontSize: 9.5,
+          h: 112,
+          fontSize: 10,
           color: COLORS.charcoal,
           bgColor: COLORS.white,
           borderColor: COLORS.cardBorder,
@@ -486,7 +495,7 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
       });
       items.push({
         idSuffix: 'center_tree',
-        text: 'URBAN TREE & CANOPY ECOSYSTEM\n\n• Intercepts particulate dust\n• Sequesters atmospheric CO₂\n• Shades & cools via evapotranspiration\n• Binds soil & aids rainwater infiltration\n• Shelters birds & pollinators',
+        text: 'URBAN TREE & CANOPY ECOSYSTEM\n\n• Intercepts particulate dust\n• Sequesters atmospheric CO₂\n• Shades & cools via evaporation\n• Supports urban wildlife & pollinators',
         x: 274,
         y: 100,
         w: 172,
@@ -716,18 +725,18 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
           10,
           '09 · Proposed Methodology',
           'Sustainable Implementation Approach',
-          'Proposed seven-stage planning workflow (not a completed experimental deployment).'
+          'A practical framework for planning, establishing, and sustaining urban greenery.'
         )
       );
       const items: SlideTextItem[] = [
         ...IMPLEMENTATION_STEPS.map((st, i) => ({
           idSuffix: `step_${i}`,
           text: `${st.step}\n${st.title}\n\n${st.detail}`,
-          x: 36 + i * 93,
+          x: 36 + i * 131,
           y: 104,
-          w: 87,
-          h: 126,
-          fontSize: 8.5,
+          w: 122,
+          h: 138,
+          fontSize: 9.5,
           color: COLORS.charcoal,
           bgColor: COLORS.white,
           borderColor: COLORS.cardBorder,
@@ -735,12 +744,14 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         })),
         {
           idSuffix: 'considerations',
-          text: 'KEY ENGINEERING & ECOLOGICAL CONSIDERATIONS\n• Site & Soil Assessment: Identify suitable spaces and evaluate local soil and climate\n• Native Species Selection: Prioritize resilient regional plants\n• Rainwater Harvesting & Drip Irrigation: Conserve water efficiently\n• Regular Maintenance & Community Participation: Pruning, monitoring, and local care',
+          text:
+            'KEY IMPLEMENTATION PRACTICES\n\n' +
+            IMPLEMENTATION_PRACTICES.map((p) => `• ${p}`).join('    '),
           x: 36,
-          y: 244,
+          y: 256,
           w: 648,
-          h: 122,
-          fontSize: 9.5,
+          h: 110,
+          fontSize: 10,
           color: COLORS.white,
           bgColor: COLORS.forest,
           shapeType: 'ROUND_RECTANGLE',
@@ -754,7 +765,7 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
           11,
           '10 · Expected Outcomes',
           'Possible Project Outcomes',
-          'Projected qualitative improvements described in the project report (no fabricated metrics).'
+          'Projected environmental and community improvements from urban greening.'
         )
       );
       const items: SlideTextItem[] = [
@@ -762,12 +773,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
           idSuffix: 'outcomes',
           text:
             'EXPECTED OUTCOMES\n\n' +
-            EXPECTED_OUTCOMES.map((o, i) => `0${i + 1}. ${o}`).join('\n'),
+            EXPECTED_OUTCOMES.map((o) => `${o.num}. ${o.title} — ${o.desc}`).join('\n\n'),
           x: 36,
           y: 100,
           w: 400,
           h: 266,
-          fontSize: 9.5,
+          fontSize: 10,
           color: COLORS.charcoal,
           bgColor: COLORS.white,
           borderColor: COLORS.cardBorder,
@@ -775,12 +786,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         },
         {
           idSuffix: 'compare',
-          text: 'EXPECTED LANDSCAPE TRANSFORMATION\n\nUngreened Baseline:\n• Exposed concrete & glare\n• Limited wildlife shelter\n\nExpected Outcome:\n• Cooler shaded corridors\n• Improved bird & pollinator habitats\n• Sustainable community stewardship',
+          text: 'GREENER URBAN ENVIRONMENT\n\nBuilt Surfaces:\n• Exposed concrete & asphalt\n\nShaded Green Spaces:\n• Tree-lined avenues & planted roofs\n• Reduced heat exposure',
           x: 452,
           y: 100,
           w: 232,
           h: 266,
-          fontSize: 9.5,
+          fontSize: 10,
           color: COLORS.white,
           bgColor: COLORS.forest,
           shapeType: 'ROUND_RECTANGLE',
@@ -794,20 +805,20 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
           12,
           '11 · Constraints Analysis',
           'Limitations and Challenges',
-          'Six practical constraints documented in the report affecting deployment and maintenance.'
+          'Four practical constraints to consider during implementation.'
         )
       );
       const items: SlideTextItem[] = LIMITATIONS_ITEMS.map((item, i) => {
-        const col = i % 3;
-        const row = Math.floor(i / 3);
+        const col = i % 2;
+        const row = Math.floor(i / 2);
         return {
           idSuffix: `lim_${i}`,
-          text: `CHALLENGE ${item.num}\n${item.title}\n\n${item.desc}`,
-          x: 36 + col * 220,
+          text: `${item.num}  ${item.title}\n\n${item.desc}\n\nNeeds careful planning`,
+          x: 36 + col * 330,
           y: 100 + row * 136,
-          w: 208,
+          w: 318,
           h: 124,
-          fontSize: 9.5,
+          fontSize: 10,
           color: COLORS.charcoal,
           bgColor: COLORS.white,
           borderColor: COLORS.cardBorder,
@@ -822,13 +833,13 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
           13,
           '12 · Future Directions',
           'Sustainability and Future Scope',
-          'Potential pathways for expanding and sustaining urban greening over time.'
+          'Priority actions for expanding and maintaining urban green spaces.'
         )
       );
       const items: SlideTextItem[] = [
         {
           idSuffix: 'infra',
-          text: 'FUTURE GREEN INFRASTRUCTURE MODEL\n\n• Rooftop & Vertical Gardens across buildings\n• Rainwater Harvesting cisterns feeding drip lines\n• Green Campuses & Civic Institutions\n• Community-Led Plantation Stewardship',
+          text: 'URBAN GREEN INFRASTRUCTURE\n\n• Rooftop gardens on buildings\n• Living green walls\n• Shaded neighborhood streets\n• Rainwater & drip systems',
           x: 36,
           y: 100,
           w: 248,
@@ -841,13 +852,13 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         {
           idSuffix: 'list',
           text: FUTURE_SCOPE_ITEMS.map(
-            (f, i) => `0${i + 1}. ${f.title} — ${f.desc}`
+            (f) => `${f.num}. ${f.title} — ${f.desc}`
           ).join('\n\n'),
           x: 300,
           y: 100,
           w: 384,
           h: 266,
-          fontSize: 9,
+          fontSize: 10,
           color: COLORS.charcoal,
           bgColor: COLORS.white,
           borderColor: COLORS.cardBorder,
@@ -862,26 +873,27 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
           14,
           '13 · Project Synthesis',
           'Conclusion',
-          'Urban greening is an effective approach to improving environmental quality and creating sustainable cities.'
+          'Urban greening provides an effective, practical pathway toward resilient and sustainable cities.'
         )
       );
       const items: SlideTextItem[] = [
         {
-          idSuffix: 'summary',
-          text: 'SUMMARY OF FINDINGS\n\nUrban greening transforms neglected roadsides, rooftops, walls, and open spaces into resilient living ecosystems that improve environmental quality and everyday human life.\n\n“Greener Cities, Healthier Lives, Sustainable Future.”',
+          idSuffix: 'quote',
+          text: '“Greener Cities, Healthier Lives, Sustainable Future.”',
           x: 36,
           y: 102,
           w: 312,
           h: 260,
-          fontSize: 10.5,
-          color: COLORS.charcoal,
-          bgColor: COLORS.white,
-          borderColor: COLORS.cardBorder,
+          fontSize: 16,
+          bold: true,
+          fontFamily: 'Montserrat',
+          color: COLORS.white,
+          bgColor: COLORS.emerald,
           shapeType: 'ROUND_RECTANGLE',
         },
         {
           idSuffix: 'highlights',
-          text: 'KEY PILLARS HIGHLIGHTED\n\n• Increased vegetation cover\n• Cleaner urban surroundings\n• Natural microclimate cooling\n• Biodiversity protection\n• Efficient use of available spaces\n• Sustainable resource management\n• Active public participation',
+          text: 'KEY PILLARS HIGHLIGHTED\n\n• Increased urban vegetation cover\n• Cleaner, fresher urban surroundings\n• Natural microclimate cooling\n• Protection of urban biodiversity\n• Efficient use of available spaces\n• Sustainable water & resource management\n• Active public & community participation',
           x: 364,
           y: 102,
           w: 320,

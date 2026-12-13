@@ -316,142 +316,71 @@ export const ProblemUrbanCrossSection: React.FC = () => (
   </svg>
 );
 
-/* Slide 11: Expected Outcomes Before & After Comparison */
+/* Slide 11: Greener Urban Environment Graphic */
 export const OutcomeComparisonGraphic: React.FC = () => (
-  <svg viewBox="0 0 560 360" className="w-full h-full" role="img" aria-label="Expected urban landscape transformation">
-    {/* Left Panel: Baseline */}
-    <rect x="0" y="0" width="272" height="360" rx="12" fill="#E8E4DA" />
-    <rect x="16" y="16" width="136" height="24" rx="5" fill="#5C5F5D" />
-    <text x="84" y="32" textAnchor="middle" fill="#F8F7F2" fontSize="10" fontWeight="700" fontFamily="Montserrat, sans-serif">
-      UNGREENED BASELINE
+  <svg viewBox="0 0 460 320" className="w-full h-full" role="img" aria-label="Greener urban environment comparison">
+    <text x="20" y="24" fill="#143627" fontSize="14" fontWeight="700" fontFamily="Montserrat, sans-serif">
+      GREENER URBAN ENVIRONMENT
     </text>
 
-    <rect x="28" y="110" width="90" height="170" fill="#929593" rx="2" />
-    <rect x="132" y="84" width="110" height="196" fill="#7D807E" rx="2" />
-    <rect x="0" y="280" width="272" height="80" fill="#585B5A" />
-    <rect x="0" y="280" width="272" height="10" fill="#A8AAA7" />
-
-    <text x="136" y="316" textAnchor="middle" fill="#EAE7DF" fontSize="11" fontWeight="600" fontFamily="Poppins, sans-serif">
-      Exposed surfaces &amp; higher glare
-    </text>
-    <text x="136" y="336" textAnchor="middle" fill="#CFCBC2" fontSize="10" fontFamily="Poppins, sans-serif">
-      Limited shelter for wildlife
+    {/* Left: Built surfaces */}
+    <rect x="20" y="136" width="196" height="128" fill="#DBD8CF" />
+    <rect x="44" y="88" width="66" height="176" fill="#9E9F9B" />
+    <rect x="122" y="56" width="70" height="208" fill="#7D807E" />
+    <text x="118" y="294" textAnchor="middle" fill="#646C67" fontSize="13.5" fontWeight="600" fontFamily="Poppins, sans-serif">
+      Built surfaces
     </text>
 
-    {/* Right Panel: Expected Outcome */}
-    <rect x="288" y="0" width="272" height="360" rx="12" fill="#E1F0E7" />
-    <rect x="304" y="16" width="154" height="24" rx="5" fill="#143627" />
-    <text x="381" y="32" textAnchor="middle" fill="#F8F7F2" fontSize="10" fontWeight="700" fontFamily="Montserrat, sans-serif">
-      EXPECTED OUTCOME
-    </text>
-
-    <rect x="316" y="110" width="90" height="170" fill="#F4F5F0" stroke="#B6C8BD" strokeWidth="1.5" rx="2" />
-    <rect x="420" y="84" width="110" height="196" fill="#EBF0EC" stroke="#B6C8BD" strokeWidth="1.5" rx="2" />
-
-    {/* Rooftop planters */}
-    <rect x="314" y="100" width="94" height="10" rx="2" fill="#1B6B46" />
-    <circle cx="336" cy="95" r="9" fill="#4D9E5B" />
-    <circle cx="362" cy="92" r="11" fill="#1B6B46" />
-    <circle cx="388" cy="96" r="8" fill="#4D9E5B" />
-
-    <rect x="418" y="74" width="114" height="10" rx="2" fill="#143627" />
-    <circle cx="442" cy="69" r="10" fill="#4D9E5B" />
-    <circle cx="472" cy="65" r="13" fill="#1B6B46" />
-    <circle cx="504" cy="70" r="9" fill="#63B46F" />
-
-    {/* Shaded street & pollinators */}
-    <rect x="288" y="280" width="272" height="80" fill="#1E3F30" />
-    <rect x="288" y="280" width="272" height="16" fill="#4D9E5B" />
-    {[330, 412, 505].map((x) => (
-      <g key={`ot-${x}`}>
-        <rect x={x - 3} y="246" width="6" height="36" fill="#5D4632" />
-        <circle cx={x} cy="232" r="22" fill="#143627" />
-        <circle cx={x + 8} cy="228" r="14" fill="#4D9E5B" />
+    {/* Right: Shaded green spaces */}
+    <rect x="238" y="136" width="202" height="128" fill="#E3EFE7" />
+    <rect x="238" y="136" width="202" height="26" fill="#46935E" />
+    {[276, 339, 402].map((x) => (
+      <g key={`oc-${x}`}>
+        <rect x={x - 5} y="212" width="10" height="52" fill="#785038" />
+        <circle cx={x} cy="196" r="28" fill="#46935E" />
       </g>
     ))}
-    <path d="M462 152 Q468 146 474 152 Q480 146 486 152" fill="none" stroke="#143627" strokeWidth="2" strokeLinecap="round" />
-
-    <text x="424" y="318" textAnchor="middle" fill="#F8F7F2" fontSize="11" fontWeight="600" fontFamily="Poppins, sans-serif">
-      Cooler shaded corridors &amp; cleaner air
+    <text x="339" y="294" textAnchor="middle" fill="#143627" fontSize="13.5" fontWeight="600" fontFamily="Poppins, sans-serif">
+      Shaded green spaces
     </text>
-    <text x="424" y="338" textAnchor="middle" fill="#BEE0CC" fontSize="10" fontFamily="Poppins, sans-serif">
-      Active bird &amp; pollinator habitats
-    </text>
-
-    {/* Center transformation badge */}
-    <circle cx="280" cy="180" r="18" fill="#143627" stroke="#F8F7F2" strokeWidth="3" />
-    <path d="M274 180 H286 M282 175 L287 180 L282 185" fill="none" stroke="#F8F7F2" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
-/* Slide 13: Sustainable Smart-City Green Infrastructure Diagram */
+/* Slide 13: Urban Green Infrastructure Diagram */
 export const SmartGreenCityDiagram: React.FC = () => (
-  <svg viewBox="0 0 500 420" className="w-full h-full" role="img" aria-label="Sustainable green urban infrastructure diagram">
-    <defs>
-      <linearGradient id="ecoSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#D8EFE3" />
-        <stop offset="100%" stopColor="#F5FAF7" />
-      </linearGradient>
-    </defs>
-    <rect x="0" y="0" width="500" height="420" rx="14" fill="url(#ecoSky)" />
+  <svg viewBox="0 0 460 380" className="w-full h-full" role="img" aria-label="Urban green infrastructure diagram">
+    <text x="20" y="24" fill="#143627" fontSize="14" fontWeight="700" fontFamily="Montserrat, sans-serif">
+      URBAN GREEN INFRASTRUCTURE
+    </text>
 
-    {/* Campus / Civic Buildings */}
-    <rect x="38" y="134" width="128" height="196" rx="4" fill="#F4F5EF" stroke="#B6C8BD" strokeWidth="1.5" />
-    <rect x="190" y="96" width="142" height="234" rx="4" fill="#EAECE4" stroke="#B6C8BD" strokeWidth="1.5" />
-    <rect x="356" y="152" width="110" height="178" rx="4" fill="#F4F5EF" stroke="#B6C8BD" strokeWidth="1.5" />
+    {/* Left building with rooftop greenery */}
+    <circle cx="62" cy="84" r="13" fill="#46935E" />
+    <circle cx="96" cy="70" r="14" fill="#46935E" />
+    <circle cx="132" cy="88" r="13" fill="#46935E" />
+    <rect x="28" y="128" width="136" height="150" fill="#E1EAE3" stroke="#C5D3C9" strokeWidth="1.5" />
+    <rect x="28" y="122" width="136" height="12" fill="#46935E" />
 
-    {/* Rooftop Garden & Rainwater Harvesting Tank */}
-    <rect x="36" y="122" width="132" height="12" rx="3" fill="#1B6B46" />
-    <circle cx="62" cy="116" r="11" fill="#4D9E5B" />
-    <circle cx="94" cy="112" r="14" fill="#143627" />
-    <circle cx="128" cy="116" r="10" fill="#4D9E5B" />
+    {/* Right taller building with rooftop greenery */}
+    <circle cx="242" cy="72" r="13" fill="#46935E" />
+    <circle cx="276" cy="54" r="14" fill="#46935E" />
+    <circle cx="312" cy="74" r="13" fill="#46935E" />
+    <rect x="202" y="102" width="142" height="176" fill="#E1EAE3" stroke="#C5D3C9" strokeWidth="1.5" />
+    <rect x="202" y="96" width="142" height="12" fill="#143627" />
 
-    {/* Rooftop solar + terrace garden on center building */}
-    <rect x="188" y="84" width="146" height="12" rx="3" fill="#143627" />
-    <circle cx="218" cy="78" r="12" fill="#4D9E5B" />
-    <circle cx="250" cy="74" r="15" fill="#1B6B46" />
-    <polygon points="282,82 322,82 316,66 288,66" fill="#2B5278" />
-
-    {/* Vertical Green Wall */}
-    <rect x="316" y="114" width="16" height="198" rx="4" fill="#1B6B46" />
-    {[126, 152, 178, 204, 230, 256, 282].map((y) => (
-      <circle key={`sg-${y}`} cx="324" cy={y} r="7" fill="#63B46F" />
-    ))}
-
-    {/* Rainwater Cistern & Drip Line */}
-    <rect x="166" y="274" width="24" height="56" rx="4" fill="#2F7F9E" />
-    <path d="M166 288 H190 M166 306 H190" stroke="#A6DCEB" strokeWidth="1.5" />
-    <path d="M178 134 V274" stroke="#2F7F9E" strokeWidth="2.5" strokeDasharray="4 3" />
-    {/* Drip line to ground vegetation */}
-    <path d="M190 322 H430" stroke="#2F7F9E" strokeWidth="2.5" strokeDasharray="6 4" />
-    {[220, 270, 350, 410].map((x) => (
-      <circle key={`dr-${x}`} cx={x} cy="322" r="3" fill="#2F7F9E" />
-    ))}
-
-    {/* Green Campus Park & Permeable Ground */}
-    <rect x="0" y="330" width="500" height="90" fill="#143627" />
-    <rect x="0" y="330" width="500" height="20" fill="#4D9E5B" />
-
-    {/* Native Avenue Trees */}
-    {[80, 386, 444].map((x) => (
-      <g key={`nt-${x}`}>
-        <rect x={x - 3} y="294" width="6" height="40" fill="#5D4632" />
-        <circle cx={x} cy="280" r="22" fill="#143627" />
-        <circle cx={x + 8} cy="276" r="14" fill="#4D9E5B" />
+    {/* Shaded street trees */}
+    {[68, 124, 244, 302].map((x) => (
+      <g key={`sg-${x}`}>
+        <rect x={x - 3.5} y="240" width="7" height="38" fill="#785038" />
+        <circle cx={x} cy="222" r="24" fill="#46935E" />
       </g>
     ))}
 
-    {/* Clean Diagram Labels */}
-    <g fontFamily="Poppins, sans-serif" fontSize="9.5" fontWeight="600">
-      <rect x="20" y="36" width="128" height="22" rx="4" fill="#143627" />
-      <text x="84" y="51" textAnchor="middle" fill="#F8F7F2">Rooftop Gardens</text>
+    {/* Ground bar */}
+    <rect x="20" y="278" width="416" height="40" fill="#143627" />
 
-      <rect x="344" y="36" width="136" height="22" rx="4" fill="#1B6B46" />
-      <text x="412" y="51" textAnchor="middle" fill="#F8F7F2">Vertical Living Walls</text>
-
-      <rect x="194" y="370" width="152" height="24" rx="4" fill="#2F7F9E" />
-      <text x="270" y="386" textAnchor="middle" fill="#F8F7F2">Rainwater + Drip Irrigation</text>
-    </g>
+    <text x="20" y="352" fill="#5C6862" fontSize="12.5" fontFamily="Poppins, sans-serif">
+      Rooftop gardens, living walls, and shaded streets
+    </text>
   </svg>
 );
 

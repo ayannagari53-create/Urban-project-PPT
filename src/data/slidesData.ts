@@ -41,35 +41,35 @@ export const SLIDES_META: SlideMeta[] = [
     kicker: 'Cover Page',
     title: 'Urban Greening Projects',
     speakerNotes:
-      'Welcome to our societal project presentation on Urban Greening Projects, submitted to Visvesvaraya Technological University, Belagavi, by students of the Department of Mechanical Engineering at Maharaja Institute of Technology Thandavapura under the guidance of Prof. Shivaprasad H. Note: Official university and college emblems can be placed in the top institutional header when exporting or editing in Google Slides.',
+      'Welcome to our societal project presentation on Urban Greening Projects, submitted to Visvesvaraya Technological University, Belagavi, by students of the Department of Mechanical Engineering at Maharaja Institute of Technology Thandavapura under the guidance of Prof. Shivaprasad H.',
   },
   {
     id: 2,
     kicker: '01 · Introduction',
     title: 'Introduction to Urban Greening',
     speakerNotes:
-      'Urban greening systematically integrates trees, parks, rooftop gardens, vertical walls, and roadside plantations into built-up environments. As rapid urbanization replaces permeable soil with concrete and asphalt, sustainable utilization of unused urban spaces becomes essential for ecological balance.',
+      'Urban greening projects add plants, trees, and gardens to city spaces like roads, rooftops, and walls, making cities cooler, cleaner, and healthier to live in.',
   },
   {
     id: 3,
     kicker: '02 · Rationale',
     title: 'Need and Importance',
     speakerNotes:
-      'Rapid urban expansion drives six interconnected environmental pressures: loss of natural vegetation, rising air pollution, escalating urban heat, declining biodiversity, scarcity of recreational spaces, and overall environmental degradation.',
+      'Rapid urban growth drives five primary environmental and civic pressures: reduction of natural vegetation, increasing air pollution, rising urban temperatures, loss of biodiversity, and lack of recreational green spaces.',
   },
   {
     id: 4,
     kicker: '03 · Ecology',
     title: 'Environmental Benefits',
     speakerNotes:
-      'Urban vegetation acts as living ecological infrastructure: leaves capture airborne particulates, photosynthesis absorbs carbon dioxide, canopy shade and evapotranspiration moderate heat islands, roots stabilize soil and aid rainwater infiltration, and flora sustains urban wildlife.',
+      'Urban vegetation acts as living ecological infrastructure: leaves capture dust and filter harmful gases, trees and shrubs absorb CO₂, canopy shade and evaporation cool surrounding air, and native plants support urban biodiversity.',
   },
   {
     id: 5,
     kicker: '04 · Community',
     title: 'Social and Health Benefits',
     speakerNotes:
-      'Beyond ecology, accessible urban green spaces encourage daily walking and exercise, lower mental stress, offer comfortable shaded areas for community interaction, and nurture environmental awareness among residents.',
+      'Accessible urban green spaces encourage daily walking and exercise, lower mental stress, offer comfortable shaded areas for community interaction, and nurture environmental awareness among residents.',
   },
   {
     id: 6,
@@ -104,35 +104,35 @@ export const SLIDES_META: SlideMeta[] = [
     kicker: '09 · Methodology',
     title: 'Sustainable Implementation Approach',
     speakerNotes:
-      'This seven-stage workflow represents a proposed sustainable implementation approach—not a completed field trial—covering site identification, native species selection, soil and climate preparation, plantation, rainwater-fed drip irrigation, maintenance, and growth monitoring.',
+      'This five-stage workflow represents a proposed implementation framework covering site identification, preparation, plantation, rainwater-fed drip irrigation, and ongoing maintenance.',
   },
   {
     id: 11,
     kicker: '10 · Projections',
     title: 'Possible Project Outcomes',
     speakerNotes:
-      'These points represent expected outcomes identified in the project report rather than measured experimental data: expanded green cover, cleaner local air, reduced heat exposure, improved pollinator and bird habitats, stronger community involvement, and lasting environmental sustainability.',
+      'These four expected outcomes summarize projected environmental and community benefits: more urban green cover, cleaner local air, reduced urban heat, and improved biodiversity.',
   },
   {
     id: 12,
     kicker: '11 · Constraints',
     title: 'Limitations and Challenges',
     speakerNotes:
-      'Practical deployment faces six documented constraints: scarce urban land, higher initial setup expenses, ongoing pruning and care, seasonal water scarcity, variable soil and climatic conditions, and the need for sustained public participation.',
+      'Practical deployment faces four documented constraints: limited availability of space, high initial installation cost, seasonal water availability, and plant growth and climatic conditions.',
   },
   {
     id: 13,
     kicker: '12 · Roadmap',
     title: 'Sustainability and Future Scope',
     speakerNotes:
-      'Future development pathways include scaling rooftop and vertical gardens, prioritizing resilient native species, integrating rainwater harvesting with drip irrigation, establishing green institutional campuses, and fostering community-led stewardship.',
+      'Priority future actions include expanding rooftop and vertical gardens, using more native plant species, integrating rainwater harvesting, and adopting water-efficient drip irrigation.',
   },
   {
     id: 14,
     kicker: '13 · Synthesis',
     title: 'Conclusion',
     speakerNotes:
-      'Urban greening offers a practical, scalable pathway to restore ecological balance, cool dense neighborhoods, protect biodiversity, and make productive use of neglected urban spaces through shared civic responsibility.',
+      'Urban greening offers a practical pathway to expand vegetation, keep urban surroundings cleaner, provide natural cooling, protect biodiversity, and foster active community participation.',
   },
   {
     id: 15,
@@ -143,36 +143,38 @@ export const SLIDES_META: SlideMeta[] = [
   },
 ];
 
+export const INTRO_ELEMENTS = [
+  'Increasing greenery across built urban environments',
+  'Establishing tree plantations and urban public parks',
+  'Developing rooftop gardens on building terraces',
+  'Planting suitable shade trees along urban roadsides',
+];
+
 export const NEED_IMPORTANCE_ITEMS = [
   {
     num: '01',
     title: 'Reduction of Natural Vegetation',
-    desc: 'Rapid expansion of buildings and paved roads steadily displaces natural soil and tree cover.',
+    desc: 'Buildings and roads are replacing trees and soil in cities.',
   },
   {
     num: '02',
     title: 'Increasing Air Pollution',
-    desc: 'Vehicular exhaust, construction dust, and industrial emissions degrade urban air quality.',
+    desc: 'Vehicle smoke, dust, and factory emissions make city air unhealthy.',
   },
   {
     num: '03',
     title: 'Rising Urban Temperatures',
-    desc: 'Heat-absorbing concrete and asphalt intensify localized warming across dense settlements.',
+    desc: 'Concrete and asphalt absorb heat and make cities hotter.',
   },
   {
     num: '04',
     title: 'Loss of Biodiversity',
-    desc: 'Fragmented habitats reduce food and shelter for birds, bees, butterflies, and native flora.',
+    desc: 'Birds, bees, and butterflies lose their food and shelter.',
   },
   {
     num: '05',
     title: 'Lack of Recreational Green Spaces',
-    desc: 'High-density neighborhoods often lack shaded parks for walking, rest, and outdoor activity.',
-  },
-  {
-    num: '06',
-    title: 'Environmental Degradation',
-    desc: 'Increased stormwater runoff, soil erosion, and ecological imbalance weaken urban resilience.',
+    desc: 'Crowded areas have few shaded parks for walking and rest.',
   },
 ];
 
@@ -180,37 +182,25 @@ export const ENVIRONMENTAL_BENEFITS = [
   {
     num: '01',
     title: 'Air Pollution Reduction',
-    desc: 'Foliage traps suspended particulate matter and helps filter gaseous urban pollutants.',
+    desc: 'Leaves trap dust and help filter harmful gases.',
     side: 'left' as const,
   },
   {
     num: '02',
     title: 'Carbon Dioxide Absorption',
-    desc: 'Growing trees and shrubs sequester atmospheric CO₂ through ongoing photosynthesis.',
+    desc: 'Trees and shrubs absorb CO₂ through photosynthesis.',
     side: 'left' as const,
   },
   {
     num: '03',
     title: 'Urban Heat Island Reduction',
-    desc: 'Tree canopies provide direct shade while evapotranspiration naturally cools ambient air.',
-    side: 'left' as const,
+    desc: 'Tree shade and evaporation cool the surrounding air.',
+    side: 'right' as const,
   },
   {
     num: '04',
-    title: 'Rainwater Management',
-    desc: 'Vegetated soil slows surface runoff, reducing waterlogging and aiding groundwater recharge.',
-    side: 'right' as const,
-  },
-  {
-    num: '05',
-    title: 'Soil Erosion Control',
-    desc: 'Root networks bind topsoil firmly, preventing wind and rainfall runoff degradation.',
-    side: 'right' as const,
-  },
-  {
-    num: '06',
     title: 'Biodiversity Conservation',
-    desc: 'Native plants sustain pollinators, songbirds, and beneficial urban micro-ecosystems.',
+    desc: 'Native plants support pollinators, birds, and urban wildlife.',
     side: 'right' as const,
   },
 ];
@@ -312,106 +302,98 @@ export const IMPLEMENTATION_STEPS = [
   },
   {
     step: '02',
-    title: 'Plant Selection',
-    detail: 'Choose hardy native flora suited to local climate.',
-  },
-  {
-    step: '03',
     title: 'Preparation',
     detail: 'Assess soil quality, drainage, and structural support.',
   },
   {
-    step: '04',
+    step: '03',
     title: 'Plantation',
     detail: 'Plant saplings, beds, or modular wall panels properly.',
   },
   {
-    step: '05',
+    step: '04',
     title: 'Irrigation',
-    detail: 'Apply rainwater harvesting and drip irrigation.',
+    detail: 'Use rainwater harvesting and drip irrigation.',
   },
   {
-    step: '06',
+    step: '05',
     title: 'Maintenance',
-    detail: 'Conduct regular watering, mulching, and pruning.',
-  },
-  {
-    step: '07',
-    title: 'Monitoring',
-    detail: 'Track plant survival, canopy health, and civic care.',
+    detail: 'Carry out watering, mulching, and pruning.',
   },
 ];
 
+export const IMPLEMENTATION_PRACTICES = [
+  'Assess site and soil conditions',
+  'Choose suitable native species',
+  'Use rainwater and drip irrigation',
+  'Support care and community upkeep',
+];
+
 export const EXPECTED_OUTCOMES = [
-  'Increased urban green cover across underutilized surfaces and public corridors.',
-  'Contribution to better local air quality through natural particulate filtration.',
-  'Reduced heat exposure in walkways and buildings via shade and vegetation.',
-  'Improved habitats supporting birds, bees, butterflies, and urban biodiversity.',
-  'Increased environmental awareness among students, residents, and institutions.',
-  'Greater community participation in caring for shared neighborhood greenery.',
-  'More sustainable, livable, and climate-resilient urban environments.',
+  {
+    num: '01',
+    title: 'More Urban Green Cover',
+    desc: 'Increase tree and plant cover across underused spaces and public corridors.',
+  },
+  {
+    num: '02',
+    title: 'Cleaner Local Air',
+    desc: 'Leaves help trap dust and support better local air quality.',
+  },
+  {
+    num: '03',
+    title: 'Reduced Urban Heat',
+    desc: 'Shade and vegetation reduce heat exposure in streets and buildings.',
+  },
+  {
+    num: '04',
+    title: 'Improved Biodiversity',
+    desc: 'Green habitats support birds, bees, butterflies, and other urban wildlife.',
+  },
 ];
 
 export const LIMITATIONS_ITEMS = [
   {
     num: '01',
     title: 'Limited Availability of Space',
-    desc: 'Dense built-up neighborhoods restrict open ground for traditional tree plantation.',
+    desc: 'Dense neighbourhoods may have limited open ground for traditional tree planting.',
   },
   {
     num: '02',
     title: 'High Initial Installation Cost',
-    desc: 'Rooftop waterproofing, vertical wall frames, and drip lines require upfront capital.',
+    desc: 'Rooftop waterproofing, vertical-wall frames, and drip lines require upfront investment.',
   },
   {
     num: '03',
-    title: 'Regular Maintenance Requirements',
-    desc: 'Continuous pruning, weeding, nutrient care, and structural checks are essential.',
+    title: 'Water Availability',
+    desc: 'Dry seasons can affect irrigation unless rainwater harvesting is included.',
   },
   {
     num: '04',
-    title: 'Water Availability',
-    desc: 'Seasonal dry spells strain irrigation unless rainwater harvesting is integrated.',
-  },
-  {
-    num: '05',
-    title: 'Plant Growth & Climatic Conditions',
-    desc: 'Heat stress, poor urban soil, and wind exposure can slow sapling establishment.',
-  },
-  {
-    num: '06',
-    title: 'Public Participation & Awareness',
-    desc: 'Long-term survival depends on active local stewardship and civic responsibility.',
+    title: 'Plant Growth & Climate',
+    desc: 'Heat, poor urban soil, and wind exposure can slow plant establishment.',
   },
 ];
 
 export const FUTURE_SCOPE_ITEMS = [
   {
-    title: 'Expansion of Rooftop & Vertical Gardens',
-    desc: 'Scale terrace and facade greening across residential and commercial buildings.',
+    num: '01',
+    title: 'Expand Rooftop & Vertical Gardens',
+    desc: 'Add green roofs and living walls to suitable buildings.',
   },
   {
-    title: 'Increased Use of Native Plant Species',
-    desc: 'Prioritize drought-tolerant regional flora adapted to local soil and rainfall.',
+    num: '02',
+    title: 'Use More Native Plant Species',
+    desc: 'Choose drought-tolerant plants suited to local soil and rainfall.',
   },
   {
-    title: 'Rainwater Harvesting Integration',
-    desc: 'Capture rooftop runoff in storage tanks to supply year-round garden irrigation.',
+    num: '03',
+    title: 'Integrate Rainwater Harvesting',
+    desc: 'Collect and store rainwater for garden irrigation.',
   },
   {
-    title: 'Water-Efficient Drip Irrigation',
-    desc: 'Deliver moisture directly to plant root zones to minimize evaporation losses.',
-  },
-  {
-    title: 'Community-Led Plantation Activities',
-    desc: 'Engage neighborhood groups in neighborhood planting drives and shared upkeep.',
-  },
-  {
-    title: 'Green Campuses & Public Institutions',
-    desc: 'Transform colleges, schools, and civic offices into living sustainability models.',
-  },
-  {
-    title: 'Regular Monitoring & Maintenance',
-    desc: 'Establish periodic audits to protect plant health and sustain long-term impact.',
+    num: '04',
+    title: 'Adopt Water-Efficient Drip Irrigation',
+    desc: 'Deliver water directly to plant roots and reduce waste.',
   },
 ];
