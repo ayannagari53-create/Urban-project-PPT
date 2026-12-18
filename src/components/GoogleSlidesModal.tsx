@@ -148,7 +148,7 @@ export const GoogleSlidesModal: React.FC<GoogleSlidesModalProps> = ({ isOpen, on
               Export to Google Slides
             </h2>
             <p className="text-xs text-[#BEE0CC] mt-0.5">
-              Build all 15 widescreen slides and speaker notes directly in your Google Slides
+              Build all 12 widescreen slides and speaker notes directly in your Google Slides
               account.
             </p>
           </div>
@@ -244,7 +244,7 @@ export const GoogleSlidesModal: React.FC<GoogleSlidesModalProps> = ({ isOpen, on
                   Option 1: Create New Presentation
                 </h3>
                 <p className="text-xs text-[#45514C] leading-relaxed">
-                  Generates a brand-new 15-slide Google Slides deck titled{' '}
+                  Generates a brand-new 12-slide Google Slides deck titled{' '}
                   <span className="font-medium text-[#143627]">
                     Urban Greening Projects — Societal Project Presentation
                   </span>{' '}
@@ -259,7 +259,7 @@ export const GoogleSlidesModal: React.FC<GoogleSlidesModalProps> = ({ isOpen, on
                   {isCreating ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Building 15 Slides in Google Slides...
+                      Building 12 Slides in Google Slides...
                     </>
                   ) : (
                     'Create Google Slides Presentation'
@@ -356,7 +356,7 @@ export const GoogleSlidesModal: React.FC<GoogleSlidesModalProps> = ({ isOpen, on
                   <span className="font-semibold text-[#143627]">
                     “{pendingOverwrite.title}”
                   </span>{' '}
-                  with the 15-slide Urban Greening Projects deck. This action modifies your Google
+                  with the 12-slide Urban Greening Projects deck. This action modifies your Google
                   Slides file and cannot be undone automatically.
                 </p>
               </div>

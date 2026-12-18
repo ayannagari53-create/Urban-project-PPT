@@ -1,16 +1,13 @@
 import {
   ENVIRONMENTAL_BENEFITS,
   EXPECTED_OUTCOMES,
-  FUTURE_SCOPE_ITEMS,
   IMPLEMENTATION_PRACTICES,
   IMPLEMENTATION_STEPS,
   INTRO_ELEMENTS,
   LIMITATIONS_ITEMS,
   LITERATURE_SURVEY_AREAS,
-  NEED_IMPORTANCE_ITEMS,
   PROBLEM_STATEMENTS,
   PROJECT_INFO,
-  PROJECT_OBJECTIVES,
   SLIDES_META,
 } from '../data/slidesData';
 
@@ -225,7 +222,7 @@ const addStandardHeaderFooter = (
     },
     {
       idSuffix: 'footer_num',
-      text: `${String(slideNum).padStart(2, '0')} / 15`,
+      text: `${String(slideNum).padStart(2, '0')} / 12`,
       x: 600,
       y: 382,
       w: 84,
@@ -244,7 +241,7 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
 
   slideIds.forEach((slideId, idx) => {
     const slideNum = idx + 1;
-    const isDarkHero = slideNum === 1 || slideNum === 15;
+    const isDarkHero = slideNum === 1 || slideNum === 12;
 
     reqs.push({
       updatePageProperties: {
@@ -428,50 +425,7 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         ...addStandardHeaderFooter(
           slideId,
           3,
-          '02 · Rationale',
-          'Need and Importance',
-          'Five primary environmental and civic pressures driving the urgency for urban greening initiatives.'
-        )
-      );
-      const cards: SlideTextItem[] = NEED_IMPORTANCE_ITEMS.map((item, i) => {
-        if (i < 3) {
-          return {
-            idSuffix: `need_${i}`,
-            text: `${item.num}  ${item.title}\n\n${item.desc}`,
-            x: 36 + i * 220,
-            y: 100,
-            w: 208,
-            h: 124,
-            fontSize: 10,
-            bold: false,
-            color: COLORS.charcoal,
-            bgColor: COLORS.white,
-            borderColor: COLORS.cardBorder,
-            shapeType: 'ROUND_RECTANGLE',
-          };
-        }
-        return {
-          idSuffix: `need_${i}`,
-          text: `${item.num}  ${item.title}\n\n${item.desc}`,
-          x: 36 + (i - 3) * 330,
-          y: 236,
-          w: 318,
-          h: 124,
-          fontSize: 10,
-          bold: false,
-          color: COLORS.charcoal,
-          bgColor: COLORS.white,
-          borderColor: COLORS.cardBorder,
-          shapeType: 'ROUND_RECTANGLE',
-        };
-      });
-      reqs.push(...cards.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 4) {
-      reqs.push(
-        ...addStandardHeaderFooter(
-          slideId,
-          4,
-          '03 · Ecology',
+          '02 · Ecology',
           'Environmental Benefits',
           'How urban trees and vegetation actively restore atmospheric, thermal, and ecological health.'
         )
@@ -506,12 +460,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         shapeType: 'ROUND_RECTANGLE',
       });
       reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 5) {
+    } else if (slideNum === 4) {
       reqs.push(
         ...addStandardHeaderFooter(
           slideId,
-          5,
-          '04 · Community & Wellness',
+          4,
+          '03 · Community & Wellness',
           'Social and Health Benefits',
           'Accessible urban green spaces strengthen physical vitality, mental calm, and community life.'
         )
@@ -544,12 +498,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         },
       ];
       reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 6) {
+    } else if (slideNum === 5) {
       reqs.push(
         ...addStandardHeaderFooter(
           slideId,
-          6,
-          '05 · Review of Study Themes',
+          5,
+          '04 · Review of Study Themes',
           'Literature Survey',
           'Five foundational research areas synthesized from the societal project report.'
         )
@@ -585,12 +539,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         };
       });
       reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 7) {
+    } else if (slideNum === 6) {
       reqs.push(
         ...addStandardHeaderFooter(
           slideId,
-          7,
-          '06 · Problem Identification',
+          6,
+          '05 · Problem Identification',
           'Problem Statement',
           'Critical environmental challenges observed across rapidly expanding urban settlements.'
         )
@@ -623,36 +577,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         })),
       ];
       reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 8) {
+    } else if (slideNum === 7) {
       reqs.push(
         ...addStandardHeaderFooter(
           slideId,
-          8,
-          '07 · Project Goals',
-          'Objectives of the Project',
-          'Five core ecological and societal goals guiding the Urban Greening Projects study.'
-        )
-      );
-      const items: SlideTextItem[] = PROJECT_OBJECTIVES.map((obj, i) => ({
-        idSuffix: `obj_${i}`,
-        text: `OBJ ${obj.num}\n\n${obj.title}\n\n${obj.desc}`,
-        x: 36 + i * 131,
-        y: 102,
-        w: 122,
-        h: 262,
-        fontSize: 9.5,
-        color: COLORS.charcoal,
-        bgColor: COLORS.white,
-        borderColor: COLORS.cardBorder,
-        shapeType: 'ROUND_RECTANGLE',
-      }));
-      reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 9) {
-      reqs.push(
-        ...addStandardHeaderFooter(
-          slideId,
-          9,
-          '08 · Greening Techniques',
+          7,
+          '06 · Greening Techniques',
           'Urban Greening Methods',
           'Complementary vegetative techniques adaptable to roadsides, rooftops, walls, parks, and containers.'
         )
@@ -718,12 +648,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         shapeType: 'ROUND_RECTANGLE',
       }));
       reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 10) {
+    } else if (slideNum === 8) {
       reqs.push(
         ...addStandardHeaderFooter(
           slideId,
-          10,
-          '09 · Proposed Methodology',
+          8,
+          '07 · Proposed Methodology',
           'Sustainable Implementation Approach',
           'A practical framework for planning, establishing, and sustaining urban greenery.'
         )
@@ -758,12 +688,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         },
       ];
       reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 11) {
+    } else if (slideNum === 9) {
       reqs.push(
         ...addStandardHeaderFooter(
           slideId,
-          11,
-          '10 · Expected Outcomes',
+          9,
+          '08 · Expected Outcomes',
           'Possible Project Outcomes',
           'Projected environmental and community improvements from urban greening.'
         )
@@ -798,12 +728,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         },
       ];
       reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 12) {
+    } else if (slideNum === 10) {
       reqs.push(
         ...addStandardHeaderFooter(
           slideId,
-          12,
-          '11 · Constraints Analysis',
+          10,
+          '09 · Constraints Analysis',
           'Limitations and Challenges',
           'Four practical constraints to consider during implementation.'
         )
@@ -826,52 +756,12 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
         };
       });
       reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 13) {
+    } else if (slideNum === 11) {
       reqs.push(
         ...addStandardHeaderFooter(
           slideId,
-          13,
-          '12 · Future Directions',
-          'Sustainability and Future Scope',
-          'Priority actions for expanding and maintaining urban green spaces.'
-        )
-      );
-      const items: SlideTextItem[] = [
-        {
-          idSuffix: 'infra',
-          text: 'URBAN GREEN INFRASTRUCTURE\n\n• Rooftop gardens on buildings\n• Living green walls\n• Shaded neighborhood streets\n• Rainwater & drip systems',
-          x: 36,
-          y: 100,
-          w: 248,
-          h: 266,
-          fontSize: 10,
-          color: COLORS.white,
-          bgColor: COLORS.forest,
-          shapeType: 'ROUND_RECTANGLE',
-        },
-        {
-          idSuffix: 'list',
-          text: FUTURE_SCOPE_ITEMS.map(
-            (f) => `${f.num}. ${f.title} — ${f.desc}`
-          ).join('\n\n'),
-          x: 300,
-          y: 100,
-          w: 384,
-          h: 266,
-          fontSize: 10,
-          color: COLORS.charcoal,
-          bgColor: COLORS.white,
-          borderColor: COLORS.cardBorder,
-          shapeType: 'ROUND_RECTANGLE',
-        },
-      ];
-      reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
-    } else if (slideNum === 14) {
-      reqs.push(
-        ...addStandardHeaderFooter(
-          slideId,
-          14,
-          '13 · Project Synthesis',
+          11,
+          '10 · Project Synthesis',
           'Conclusion',
           'Urban greening provides an effective, practical pathway toward resilient and sustainable cities.'
         )
@@ -906,7 +796,7 @@ const generateAllSlideRequests = (slideIds: string[]): any[] => {
       ];
       reqs.push(...items.flatMap((it, i) => buildShapeRequests(slideId, i, it)));
     } else {
-      // Slide 15: THANK YOU
+      // Slide 12: THANK YOU
       const items: SlideTextItem[] = [
         {
           idSuffix: 'top',
@@ -1057,7 +947,7 @@ export const createGoogleSlidesPresentation = async (
   const presentationId: string = created.presentationId;
   const initialSlideId: string | undefined = created.slides?.[0]?.objectId;
 
-  const newSlideIds = Array.from({ length: 15 }, (_, i) => `ug_slide_${i + 1}_${Date.now()}`);
+  const newSlideIds = Array.from({ length: 12 }, (_, i) => `ug_slide_${i + 1}_${Date.now()}`);
   const requests: any[] = newSlideIds.map((id, idx) => ({
     createSlide: {
       objectId: id,
@@ -1095,7 +985,7 @@ export const createGoogleSlidesPresentation = async (
     presentationId,
     title: created.title,
     url: `https://docs.google.com/presentation/d/${presentationId}/edit`,
-    slideCount: 15,
+    slideCount: 12,
   };
 };
 
@@ -1138,7 +1028,7 @@ export const replaceExistingGoogleSlidesPresentation = async (
   title: string
 ): Promise<CreatedPresentationResult> => {
   const stamp = Date.now();
-  const newSlideIds = Array.from({ length: 15 }, (_, i) => `ug_sync_${i + 1}_${stamp}`);
+  const newSlideIds = Array.from({ length: 12 }, (_, i) => `ug_sync_${i + 1}_${stamp}`);
   const requests: any[] = newSlideIds.map((id, idx) => ({
     createSlide: {
       objectId: id,
@@ -1176,6 +1066,6 @@ export const replaceExistingGoogleSlidesPresentation = async (
     presentationId,
     title,
     url: `https://docs.google.com/presentation/d/${presentationId}/edit`,
-    slideCount: 15,
+    slideCount: 12,
   };
 };

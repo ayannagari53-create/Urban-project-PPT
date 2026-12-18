@@ -22,13 +22,15 @@ export default function App() {
   const [isGoogleSlidesOpen, setIsGoogleSlidesOpen] = useState<boolean>(false);
   const presenterRef = useRef<HTMLDivElement | null>(null);
 
+  const totalSlides = SLIDES_META.length;
+
   const goToSlide = useCallback((num: number) => {
-    setCurrentSlide(Math.max(1, Math.min(15, num)));
-  }, []);
+    setCurrentSlide(Math.max(1, Math.min(totalSlides, num)));
+  }, [totalSlides]);
 
   const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev < 15 ? prev + 1 : prev));
-  }, []);
+    setCurrentSlide((prev) => (prev < totalSlides ? prev + 1 : prev));
+  }, [totalSlides]);
 
   const prevSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev > 1 ? prev - 1 : prev));
@@ -212,7 +214,9 @@ export default function App() {
             >
               <div className="flex items-center justify-between px-1 pb-1 border-b border-[#143627]/10">
                 <span className="text-xs font-semibold text-[#143627]">Slides</span>
-                <span className="font-mono tabular-nums text-xs text-[#5C6862]">15 total</span>
+                <span className="font-mono tabular-nums text-xs text-[#5C6862]">
+                  {totalSlides} total
+                </span>
               </div>
               {SLIDES_META.map((slide) => {
                 const active = slide.id === currentSlide;
@@ -272,12 +276,12 @@ export default function App() {
                       Prev
                     </button>
                     <span className="font-mono tabular-nums text-xs font-semibold text-[#143627] px-2">
-                      {String(currentSlide).padStart(2, '0')} / 15
+                      {String(currentSlide).padStart(2, '0')} / {totalSlides}
                     </span>
                     <button
                       type="button"
                       onClick={nextSlide}
-                      disabled={currentSlide === 15}
+                      disabled={currentSlide === totalSlides}
                       aria-label="Next slide"
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#143627]/15 text-xs font-semibold text-[#143627] hover:bg-[#F4F3EC] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
                     >
@@ -339,12 +343,12 @@ export default function App() {
             </section>
           </main>
         ) : (
-          /* Grid Overview of All 15 Slides */
+          /* Grid Overview of All 12 Slides */
           <main className="flex-1 max-w-[1440px] w-full mx-auto px-6 lg:px-10 py-8">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div>
                 <h1 className="font-display text-2xl font-bold text-[#143627]">
-                  Complete 15-Slide Overview
+                  Complete {totalSlides}-Slide Overview
                 </h1>
                 <p className="text-sm text-[#45514C] mt-0.5">
                   Select any slide to inspect it in full detail, present fullscreen, or export as a
@@ -383,7 +387,7 @@ export default function App() {
                       {slide.title}
                     </span>
                     <span className="font-mono tabular-nums text-xs font-semibold text-[#1B6B46] shrink-0">
-                      {String(slide.id).padStart(2, '0')} / 15
+                      {String(slide.id).padStart(2, '0')} / {totalSlides}
                     </span>
                   </div>
                 </button>
@@ -414,12 +418,12 @@ export default function App() {
               Previous
             </button>
             <span className="font-mono tabular-nums text-xs px-2 text-[#A8DFBA]">
-              {String(currentSlide).padStart(2, '0')} / 15
+              {String(currentSlide).padStart(2, '0')} / {totalSlides}
             </span>
             <button
               type="button"
               onClick={nextSlide}
-              disabled={currentSlide === 15}
+              disabled={currentSlide === totalSlides}
               className="px-3 py-1.5 rounded-lg hover:bg-white/10 disabled:opacity-40 text-xs font-semibold inline-flex items-center gap-1"
             >
               Next
@@ -444,7 +448,7 @@ export default function App() {
         onClose={() => setIsGoogleSlidesOpen(false)}
       />
 
-      {/* Print-Only Vector 16:9 PDF Export Deck (All 15 Slides) */}
+      {/* Print-Only Vector 16:9 PDF Export Deck (All 12 Slides) */}
       <div className="print-only-deck" aria-hidden="true">
         {SLIDES_META.map((slide) => (
           <div key={`print-${slide.id}`} className="print-slide-page">

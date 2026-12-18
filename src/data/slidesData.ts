@@ -52,91 +52,70 @@ export const SLIDES_META: SlideMeta[] = [
   },
   {
     id: 3,
-    kicker: '02 · Rationale',
-    title: 'Need and Importance',
-    speakerNotes:
-      'Rapid urban growth drives five primary environmental and civic pressures: reduction of natural vegetation, increasing air pollution, rising urban temperatures, loss of biodiversity, and lack of recreational green spaces.',
-  },
-  {
-    id: 4,
-    kicker: '03 · Ecology',
+    kicker: '02 · Ecology',
     title: 'Environmental Benefits',
     speakerNotes:
       'Urban vegetation acts as living ecological infrastructure: leaves capture dust and filter harmful gases, trees and shrubs absorb CO₂, canopy shade and evaporation cool surrounding air, and native plants support urban biodiversity.',
   },
   {
-    id: 5,
-    kicker: '04 · Community',
+    id: 4,
+    kicker: '03 · Community',
     title: 'Social and Health Benefits',
     speakerNotes:
       'Accessible urban green spaces encourage daily walking and exercise, lower mental stress, offer comfortable shaded areas for community interaction, and nurture environmental awareness among residents.',
   },
   {
-    id: 6,
-    kicker: '05 · Review',
+    id: 5,
+    kicker: '04 · Review',
     title: 'Literature Survey',
     speakerNotes:
       'Our literature study synthesizes five key thematic areas explored in the project report: urban green spaces, trees as air pollution sinks, urban temperature mitigation, rooftop and vertical gardening systems, and biodiversity-focused sustainable practices.',
   },
   {
-    id: 7,
-    kicker: '06 · Diagnosis',
+    id: 6,
+    kicker: '05 · Diagnosis',
     title: 'Problem Statement',
     speakerNotes:
       'The project addresses five critical urban challenges: shrinking green cover, intensifying vehicular and particulate air pollution, elevated ambient temperatures, loss of native habitats, and underutilized terraces, walls, and roadside margins.',
   },
   {
-    id: 8,
-    kicker: '07 · Direction',
-    title: 'Objectives of the Project',
-    speakerNotes:
-      'Five clearly defined project objectives guide this societal study: increasing green cover, improving local air quality, lowering urban surface and air temperatures, protecting urban biodiversity, and advancing sustainable urban development.',
-  },
-  {
-    id: 9,
-    kicker: '08 · Techniques',
+    id: 7,
+    kicker: '06 · Techniques',
     title: 'Urban Greening Methods',
     speakerNotes:
       'Depending on spatial availability and structural constraints, five complementary urban greening techniques are highlighted: roadside plantation, rooftop gardening, vertical gardening, urban parks and gardens, and space-efficient container gardening.',
   },
   {
-    id: 10,
-    kicker: '09 · Methodology',
+    id: 8,
+    kicker: '07 · Methodology',
     title: 'Sustainable Implementation Approach',
     speakerNotes:
       'This five-stage workflow represents a proposed implementation framework covering site identification, preparation, plantation, rainwater-fed drip irrigation, and ongoing maintenance.',
   },
   {
-    id: 11,
-    kicker: '10 · Projections',
+    id: 9,
+    kicker: '08 · Projections',
     title: 'Possible Project Outcomes',
     speakerNotes:
       'These four expected outcomes summarize projected environmental and community benefits: more urban green cover, cleaner local air, reduced urban heat, and improved biodiversity.',
   },
   {
-    id: 12,
-    kicker: '11 · Constraints',
+    id: 10,
+    kicker: '09 · Constraints',
     title: 'Limitations and Challenges',
     speakerNotes:
       'Practical deployment faces four documented constraints: limited availability of space, high initial installation cost, seasonal water availability, and plant growth and climatic conditions.',
   },
   {
-    id: 13,
-    kicker: '12 · Roadmap',
-    title: 'Sustainability and Future Scope',
-    speakerNotes:
-      'Priority future actions include expanding rooftop and vertical gardens, using more native plant species, integrating rainwater harvesting, and adopting water-efficient drip irrigation.',
-  },
-  {
-    id: 14,
-    kicker: '13 · Synthesis',
+    id: 11,
+    kicker: '10 · Synthesis',
     title: 'Conclusion',
     speakerNotes:
       'Urban greening offers a practical pathway to expand vegetation, keep urban surroundings cleaner, provide natural cooling, protect biodiversity, and foster active community participation.',
   },
   {
-    id: 15,
-    kicker: '14 · Closing',
+    id: 12,
+    kicker: '11 · Closing',
     title: 'Thank You',
     speakerNotes:
       'Thank you to our project guide Prof. Shivaprasad H, the Department of Mechanical Engineering, and Maharaja Institute of Technology Thandavapura. We welcome your questions and feedback.',
@@ -148,34 +127,6 @@ export const INTRO_ELEMENTS = [
   'Establishing tree plantations and urban public parks',
   'Developing rooftop gardens on building terraces',
   'Planting suitable shade trees along urban roadsides',
-];
-
-export const NEED_IMPORTANCE_ITEMS = [
-  {
-    num: '01',
-    title: 'Reduction of Natural Vegetation',
-    desc: 'Buildings and roads are replacing trees and soil in cities.',
-  },
-  {
-    num: '02',
-    title: 'Increasing Air Pollution',
-    desc: 'Vehicle smoke, dust, and factory emissions make city air unhealthy.',
-  },
-  {
-    num: '03',
-    title: 'Rising Urban Temperatures',
-    desc: 'Concrete and asphalt absorb heat and make cities hotter.',
-  },
-  {
-    num: '04',
-    title: 'Loss of Biodiversity',
-    desc: 'Birds, bees, and butterflies lose their food and shelter.',
-  },
-  {
-    num: '05',
-    title: 'Lack of Recreational Green Spaces',
-    desc: 'Crowded areas have few shaded parks for walking and rest.',
-  },
 ];
 
 export const ENVIRONMENTAL_BENEFITS = [
@@ -266,34 +217,6 @@ export const PROBLEM_STATEMENTS = [
   },
 ];
 
-export const PROJECT_OBJECTIVES = [
-  {
-    num: '01',
-    title: 'Increase Green Cover',
-    desc: 'Expand vegetation across roadsides, institutional campuses, rooftops, and unused spaces.',
-  },
-  {
-    num: '02',
-    title: 'Improve Air Quality',
-    desc: 'Leverage tree canopies and leafy plants to absorb CO₂ and trap particulate pollutants.',
-  },
-  {
-    num: '03',
-    title: 'Reduce Urban Temperature',
-    desc: 'Mitigate heat buildup using shaded walkways, green roofs, and vegetated walls.',
-  },
-  {
-    num: '04',
-    title: 'Protect Biodiversity',
-    desc: 'Cultivate native flora that restores habitats for birds, bees, and butterflies.',
-  },
-  {
-    num: '05',
-    title: 'Promote Sustainable Development',
-    desc: 'Integrate water-efficient irrigation and civic participation into long-term urban growth.',
-  },
-];
-
 export const IMPLEMENTATION_STEPS = [
   {
     step: '01',
@@ -372,28 +295,5 @@ export const LIMITATIONS_ITEMS = [
     num: '04',
     title: 'Plant Growth & Climate',
     desc: 'Heat, poor urban soil, and wind exposure can slow plant establishment.',
-  },
-];
-
-export const FUTURE_SCOPE_ITEMS = [
-  {
-    num: '01',
-    title: 'Expand Rooftop & Vertical Gardens',
-    desc: 'Add green roofs and living walls to suitable buildings.',
-  },
-  {
-    num: '02',
-    title: 'Use More Native Plant Species',
-    desc: 'Choose drought-tolerant plants suited to local soil and rainfall.',
-  },
-  {
-    num: '03',
-    title: 'Integrate Rainwater Harvesting',
-    desc: 'Collect and store rainwater for garden irrigation.',
-  },
-  {
-    num: '04',
-    title: 'Adopt Water-Efficient Drip Irrigation',
-    desc: 'Deliver water directly to plant roots and reduce waste.',
   },
 ];

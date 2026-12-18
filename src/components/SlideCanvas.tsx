@@ -2,11 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Building2,
-  Factory,
   Flower2,
   HeartPulse,
   Leaf,
-  MapPin,
   Sun,
   Trees,
   Users,
@@ -14,16 +12,13 @@ import {
 import {
   ENVIRONMENTAL_BENEFITS,
   EXPECTED_OUTCOMES,
-  FUTURE_SCOPE_ITEMS,
   IMPLEMENTATION_PRACTICES,
   IMPLEMENTATION_STEPS,
   INTRO_ELEMENTS,
   LIMITATIONS_ITEMS,
   LITERATURE_SURVEY_AREAS,
-  NEED_IMPORTANCE_ITEMS,
   PROBLEM_STATEMENTS,
   PROJECT_INFO,
-  PROJECT_OBJECTIVES,
   SLIDE_IMAGES,
   SLIDES_META,
 } from '../data/slidesData';
@@ -31,10 +26,8 @@ import {
   BeforeAfterCityDiagram,
   EnvironmentalBenefitsDiagram,
   MethodIllustration,
-  ObjectiveIllustration,
   OutcomeComparisonGraphic,
   ProblemUrbanCrossSection,
-  SmartGreenCityDiagram,
 } from './diagrams/SlideIllustrations';
 
 const SLIDE_W = 1280;
@@ -110,7 +103,7 @@ const SlideFooter: React.FC<{ slideNum: number }> = ({ slideNum }) => (
   <footer className="px-14 py-3.5 border-t border-[#143627]/10 flex items-center justify-between text-[11px] text-[#5C6862] shrink-0 bg-[#F8F7F2]">
     <span>Societal Project Presentation · Academic Year {PROJECT_INFO.academicYear}</span>
     <span className="font-mono tabular-nums font-semibold text-[#143627]">
-      {String(slideNum).padStart(2, '0')} / 15
+      {String(slideNum).padStart(2, '0')} / 12
     </span>
   </footer>
 );
@@ -275,94 +268,15 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
           </div>
         );
 
-      /* SLIDE 3: NEED AND IMPORTANCE */
+      /* SLIDE 3: ENVIRONMENTAL BENEFITS */
       case 3: {
-        const icons = [Trees, Factory, Sun, Flower2, MapPin];
-        return (
-          <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
-            <SlideHeader
-              slideNum={3}
-              kicker="02 · Rationale"
-              title="Need and Importance"
-              subtitle="Five primary environmental and civic pressures driving the urgency for urban greening initiatives."
-            />
-            <div className="px-14 py-7 flex-1 min-h-0 flex flex-col justify-between gap-6">
-              <div className="grid grid-cols-3 gap-6 flex-1 min-h-0">
-                {NEED_IMPORTANCE_ITEMS.slice(0, 3).map((item, idx) => {
-                  const Icon = icons[idx];
-                  return (
-                    <div
-                      key={item.num}
-                      className="bg-white border border-[#143627]/12 rounded-xl p-6 flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-4">
-                          <div className="w-11 h-11 rounded-lg bg-[#E9F4ED] flex items-center justify-center text-[#143627]">
-                            <Icon className="w-5 h-5" />
-                          </div>
-                          <span className="font-mono tabular-nums text-[22px] font-bold text-[#143627]/20">
-                            {item.num}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-[17.5px] font-bold text-[#143627] leading-snug mb-2">
-                          {item.title}
-                        </h3>
-                        <p className="text-[14px] text-[#45514C] leading-relaxed">{item.desc}</p>
-                      </div>
-                      <div className="pt-3 mt-3 border-t border-[#143627]/8 flex items-center justify-between text-[11px] font-medium text-[#1B6B46]">
-                        <span>Urban Pressure Indicator</span>
-                        <span className="font-mono tabular-nums">Priority {item.num}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="grid grid-cols-2 gap-6 flex-1 min-h-0">
-                {NEED_IMPORTANCE_ITEMS.slice(3, 5).map((item, idx) => {
-                  const Icon = icons[idx + 3];
-                  return (
-                    <div
-                      key={item.num}
-                      className="bg-white border border-[#143627]/12 rounded-xl p-6 flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-4">
-                          <div className="w-11 h-11 rounded-lg bg-[#E9F4ED] flex items-center justify-center text-[#143627]">
-                            <Icon className="w-5 h-5" />
-                          </div>
-                          <span className="font-mono tabular-nums text-[22px] font-bold text-[#143627]/20">
-                            {item.num}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-[17.5px] font-bold text-[#143627] leading-snug mb-2">
-                          {item.title}
-                        </h3>
-                        <p className="text-[14px] text-[#45514C] leading-relaxed">{item.desc}</p>
-                      </div>
-                      <div className="pt-3 mt-3 border-t border-[#143627]/8 flex items-center justify-between text-[11px] font-medium text-[#1B6B46]">
-                        <span>Urban Pressure Indicator</span>
-                        <span className="font-mono tabular-nums">Priority {item.num}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <SlideFooter slideNum={3} />
-          </div>
-        );
-      }
-
-      /* SLIDE 4: ENVIRONMENTAL BENEFITS */
-      case 4: {
         const leftBenefits = ENVIRONMENTAL_BENEFITS.filter((b) => b.side === 'left');
         const rightBenefits = ENVIRONMENTAL_BENEFITS.filter((b) => b.side === 'right');
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
-              slideNum={4}
-              kicker="03 · Ecology"
+              slideNum={3}
+              kicker="02 · Ecology"
               title="Environmental Benefits"
               subtitle="How urban trees and vegetation actively restore atmospheric, thermal, and ecological health."
             />
@@ -414,18 +328,18 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 ))}
               </div>
             </div>
-            <SlideFooter slideNum={4} />
+            <SlideFooter slideNum={3} />
           </div>
         );
       }
 
-      /* SLIDE 5: SOCIAL AND HEALTH BENEFITS */
-      case 5:
+      /* SLIDE 4: SOCIAL AND HEALTH BENEFITS */
+      case 4:
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
-              slideNum={5}
-              kicker="04 · Community & Wellness"
+              slideNum={4}
+              kicker="03 · Community & Wellness"
               title="Social and Health Benefits"
               subtitle="Accessible urban green spaces strengthen physical vitality, mental calm, and neighborhood cohesion."
             />
@@ -524,18 +438,18 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 </div>
               </div>
             </div>
-            <SlideFooter slideNum={5} />
+            <SlideFooter slideNum={4} />
           </div>
         );
 
-      /* SLIDE 6: LITERATURE SURVEY */
-      case 6: {
+      /* SLIDE 5: LITERATURE SURVEY */
+      case 5: {
         const surveyIcons = [Trees, Leaf, Sun, Building2, Flower2];
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
-              slideNum={6}
-              kicker="05 · Review of Study Themes"
+              slideNum={5}
+              kicker="04 · Review of Study Themes"
               title="Literature Survey"
               subtitle="Synthesis of the five foundational research areas examined in the societal project report."
             />
@@ -597,18 +511,18 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 })}
               </div>
             </div>
-            <SlideFooter slideNum={6} />
+            <SlideFooter slideNum={5} />
           </div>
         );
       }
 
-      /* SLIDE 7: PROBLEM STATEMENT */
-      case 7:
+      /* SLIDE 6: PROBLEM STATEMENT */
+      case 6:
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
-              slideNum={7}
-              kicker="06 · Problem Identification"
+              slideNum={6}
+              kicker="05 · Problem Identification"
               title="Problem Statement"
               subtitle="Critical environmental challenges observed across rapidly expanding concrete urban settlements."
             />
@@ -642,58 +556,17 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 ))}
               </div>
             </div>
-            <SlideFooter slideNum={7} />
+            <SlideFooter slideNum={6} />
           </div>
         );
 
-      /* SLIDE 8: OBJECTIVES OF THE PROJECT */
-      case 8:
+      /* SLIDE 7: URBAN GREENING METHODS */
+      case 7:
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
-              slideNum={8}
-              kicker="07 · Project Goals"
-              title="Objectives of the Project"
-              subtitle="Five core ecological and societal goals guiding the Urban Greening Projects study."
-            />
-            <div className="px-14 py-8 flex-1 min-h-0 grid grid-cols-5 gap-5 items-stretch">
-              {PROJECT_OBJECTIVES.map((obj, idx) => (
-                <div
-                  key={obj.num}
-                  className="bg-white border border-[#143627]/12 rounded-xl p-5 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="font-mono tabular-nums text-[13px] font-bold text-[#1B6B46]">
-                        OBJ {obj.num}
-                      </span>
-                      <span className="w-2 h-2 rounded-sm bg-[#4D9E5B]" />
-                    </div>
-                    <div className="mb-4 rounded-lg overflow-hidden border border-[#143627]/8">
-                      <ObjectiveIllustration index={idx} />
-                    </div>
-                    <h3 className="font-display text-[17px] font-bold text-[#143627] leading-snug mb-2.5">
-                      {obj.title}
-                    </h3>
-                    <p className="text-[13px] text-[#45514C] leading-relaxed">{obj.desc}</p>
-                  </div>
-                  <div className="pt-3 mt-4 border-t border-[#143627]/10 text-[11px] font-semibold text-[#1B6B46]">
-                    Target Pillar {obj.num}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <SlideFooter slideNum={8} />
-          </div>
-        );
-
-      /* SLIDE 9: URBAN GREENING METHODS */
-      case 9:
-        return (
-          <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
-            <SlideHeader
-              slideNum={9}
-              kicker="08 · Greening Techniques"
+              slideNum={7}
+              kicker="06 · Greening Techniques"
               title="Urban Greening Methods"
               subtitle="Complementary vegetative techniques adaptable to roadsides, rooftops, walls, parks, and compact spaces."
             />
@@ -789,17 +662,17 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 </div>
               </div>
             </div>
-            <SlideFooter slideNum={9} />
+            <SlideFooter slideNum={7} />
           </div>
         );
 
-      /* SLIDE 10: SUSTAINABLE IMPLEMENTATION APPROACH */
-      case 10:
+      /* SLIDE 8: SUSTAINABLE IMPLEMENTATION APPROACH */
+      case 8:
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
-              slideNum={10}
-              kicker="09 · Proposed Methodology"
+              slideNum={8}
+              kicker="07 · Proposed Methodology"
               title="Sustainable Implementation Approach"
               subtitle="A practical framework for planning, establishing, and sustaining urban greenery."
             />
@@ -846,17 +719,17 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 </div>
               </div>
             </div>
-            <SlideFooter slideNum={10} />
+            <SlideFooter slideNum={8} />
           </div>
         );
 
-      /* SLIDE 11: POSSIBLE PROJECT OUTCOMES */
-      case 11:
+      /* SLIDE 9: POSSIBLE PROJECT OUTCOMES */
+      case 9:
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
-              slideNum={11}
-              kicker="10 · Expected Outcomes"
+              slideNum={9}
+              kicker="08 · Expected Outcomes"
               title="Possible Project Outcomes"
               subtitle="Projected environmental and community improvements from urban greening."
             />
@@ -894,17 +767,17 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 </div>
               </div>
             </div>
-            <SlideFooter slideNum={11} />
+            <SlideFooter slideNum={9} />
           </div>
         );
 
-      /* SLIDE 12: LIMITATIONS AND CHALLENGES */
-      case 12:
+      /* SLIDE 10: LIMITATIONS AND CHALLENGES */
+      case 10:
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
-              slideNum={12}
-              kicker="11 · Constraints Analysis"
+              slideNum={10}
+              kicker="09 · Constraints Analysis"
               title="Limitations and Challenges"
               subtitle="Four practical constraints to consider during implementation."
             />
@@ -929,55 +802,17 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 </div>
               ))}
             </div>
-            <SlideFooter slideNum={12} />
+            <SlideFooter slideNum={10} />
           </div>
         );
 
-      /* SLIDE 13: SUSTAINABILITY AND FUTURE SCOPE */
-      case 13:
+      /* SLIDE 11: CONCLUSION */
+      case 11:
         return (
           <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
             <SlideHeader
-              slideNum={13}
-              kicker="12 · Future Directions"
-              title="Sustainability and Future Scope"
-              subtitle="Priority actions for expanding and maintaining urban green spaces."
-            />
-            <div className="px-14 py-6 flex-1 min-h-0 grid grid-cols-12 gap-8 items-stretch">
-              <div className="col-span-5 h-full min-h-0 bg-white border border-[#143627]/12 rounded-xl p-5 flex items-center justify-center">
-                <SmartGreenCityDiagram />
-              </div>
-
-              <div className="col-span-7 flex flex-col justify-between gap-4">
-                {FUTURE_SCOPE_ITEMS.map((item) => (
-                  <div
-                    key={item.num}
-                    className="flex-1 bg-white border border-[#143627]/12 rounded-xl px-6 py-4 flex items-center gap-4"
-                  >
-                    <span className="font-mono tabular-nums text-[13.5px] font-bold text-[#1B6B46] shrink-0">
-                      {item.num}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[16.5px] font-bold text-[#143627]">
-                        {item.title}
-                      </h3>
-                      <p className="text-[13px] text-[#45514C] mt-0.5 leading-snug">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <SlideFooter slideNum={13} />
-          </div>
-        );
-
-      /* SLIDE 14: CONCLUSION */
-      case 14:
-        return (
-          <div className="w-full h-full bg-[#F8F7F2] flex flex-col justify-between">
-            <SlideHeader
-              slideNum={14}
-              kicker="13 · Project Synthesis"
+              slideNum={11}
+              kicker="10 · Project Synthesis"
               title="Conclusion"
               subtitle="Urban greening provides an effective, practical pathway toward resilient and sustainable cities."
             />
@@ -1026,12 +861,12 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
                 </div>
               </div>
             </div>
-            <SlideFooter slideNum={14} />
+            <SlideFooter slideNum={11} />
           </div>
         );
 
-      /* SLIDE 15: THANK YOU */
-      case 15:
+      /* SLIDE 12: THANK YOU */
+      case 12:
       default:
         return (
           <div className="relative w-full h-full overflow-hidden bg-[#143627] text-white flex flex-col justify-between">
@@ -1053,7 +888,7 @@ export const SlideCanvas: React.FC<{ slideNumber: number }> = ({ slideNumber }) 
               <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#A8DFBA]">
                 {PROJECT_INFO.title}
               </span>
-              <span className="font-mono tabular-nums text-[12px] text-[#D7ECE0]">15 / 15</span>
+              <span className="font-mono tabular-nums text-[12px] text-[#D7ECE0]">12 / 12</span>
             </div>
 
             <div className="relative z-10 px-14 my-auto max-w-4xl">
